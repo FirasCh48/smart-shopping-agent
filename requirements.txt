@@ -11,6 +11,7 @@ langchain-huggingface==1.3.0
 langgraph==1.2.25
 langchain-openai==1.8.5         # fournisseur « openai »
 langchain-anthropic==1.7.13     # fournisseur « anthropic »
+langchain-google-genai==4.5.4  # fournisseur « google_genai » (retenu pour l'évaluation)
 
 # Retrieval
 sentence-transformers==6.3.0
