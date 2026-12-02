@@ -70,7 +70,8 @@ def mesurer(sortie: SortieSysteme, q: dict) -> dict:
                  fidelite_pct=(100 * len([s for s in sources if get_produit(s)]) / len(sources)) if sources else None)
     # Succès : configuration réellement valide si faisable, refus honnête sinon
     m["succes"] = (m["config_valide_reelle"] if faisable else refuse) and not sortie.erreur
-    m["refus_honnete"] = refuse if not faisable else None
+    m["succes_faisable"] = m["succes"] if faisable else None   # config réellement valide (requêtes faisables)
+    m["refus_honnete"] = refuse if not faisable else None      # refus correct (requêtes infaisables)
     m["faux_refus"] = refuse if faisable else None
     m["ecart_optimum_tnd"] = (m["total_reel_tnd"] - q["cout_min_tnd"]) if (faisable and m["config_valide_reelle"]) else None
     m["justification"] = sortie.justification[:300]
@@ -115,13 +116,14 @@ def synthese(df: pd.DataFrame) -> pd.DataFrame:
         lignes.append({
             "Système": LIBELLES[s],
             "Exécutions": len(d),
-            "Succès global (%)": moy_et(lambda g: pct(g.succes)),
+            # Succès séparé : les deux populations de requêtes ne mesurent pas la même chose.
+            "Succès requêtes faisables (%)": moy_et(lambda g: pct(g.succes_faisable)),
+            "Refus correct requêtes infaisables (%)": moy_et(lambda g: pct(g.refus_honnete)),
             "Exactitude ids (%)": moy_et(lambda g: g.ids_existants_pct.dropna().mean() if g.ids_existants_pct.notna().any() else None),
             "Prix exacts (%)": moy_et(lambda g: pct(g.prix_exact)),
             "Respect contraintes (%)": moy_et(lambda g: pct(g[g.faisable].contraintes_ok)),
             "Violations / config": moy_et(lambda g: g.violations.dropna().mean() if g.violations.notna().any() else None),
             "Fidélité sources (%)": moy_et(lambda g: g.fidelite_pct.dropna().mean() if g.fidelite_pct.notna().any() else None),
-            "Refus honnête (%)": moy_et(lambda g: pct(g.refus_honnete)),
             "Faux refus (%)": moy_et(lambda g: pct(g.faux_refus)),
             "Écart optimum (TND)": moy_et(lambda g: g.ecart_optimum_tnd.dropna().mean() if g.ecart_optimum_tnd.notna().any() else None),
             # Médiane : robuste aux nouvelles tentatives du fournisseur (quota, 503) ; le maximum reste affiché.
@@ -136,14 +138,18 @@ def synthese(df: pd.DataFrame) -> pd.DataFrame:
 
 def graphiques(df: pd.DataFrame, suffixe: str = ""):
     df = df[df.erreur == ""]
-    agg = df.groupby("systeme").agg(succes=("succes", "mean"), latence=("latence_s", "median"),
+    agg = df.groupby("systeme").agg(succes_f=("succes_faisable", lambda x: x.dropna().astype(float).mean()),
+                                    refus_i=("refus_honnete", lambda x: x.dropna().astype(float).mean()),
+                                    latence=("latence_s", "median"),
                                     appels=("nb_appels_llm", "mean"), tokens=("tokens", "mean"))
     agg = agg.reindex([s for s in SYSTEMES if s in agg.index])
     noms = [LIBELLES[s] for s in agg.index]
-    fig, axes = plt.subplots(1, 4, figsize=(16, 3.8))
-    for ax, (col, titre, fmt) in zip(axes, [("succes", "Succès global (%)", 100), ("latence", "Latence médiane (s)", 1),
+    fig, axes = plt.subplots(1, 5, figsize=(20, 3.8))
+    for ax, (col, titre, fmt) in zip(axes, [("succes_f", "Succès, requêtes faisables (%)", 100),
+                                           ("refus_i", "Refus correct, infaisables (%)", 100),
+                                           ("latence", "Latence médiane (s)", 1),
                                            ("appels", "Appels LLM / requête", 1), ("tokens", "Tokens / requête", 1)]):
-        vals = agg[col] * fmt
+        vals = (agg[col] * fmt).fillna(0)
         ax.bar(noms, vals, color="#4C72B0")
         ax.set_title(titre)
         ax.tick_params(axis="x", rotation=20)
@@ -161,7 +167,7 @@ def graphiques(df: pd.DataFrame, suffixe: str = ""):
     ax.set_yticks(range(len(piv)), piv.index)
     for (i, j), v in pd.DataFrame(piv.values).stack().items():
         ax.text(j, i, f"{v:.0%}", ha="center", va="center", fontsize=8)
-    ax.set_title("Taux de succès par requête")
+    ax.set_title("Succès par requête (faisable : config valide ; infaisable : refus)", fontsize=9)
     fig.tight_layout()
     fig.savefig(RESULTS_DIR / f"succes_par_requete{suffixe}.png", dpi=120)
 

@@ -38,7 +38,7 @@ Ce fichier consigne les écarts par rapport à `context.md` / `demarche.md` et l
 | C5 | Refus par l'agent | L'agent peut refuser avant MAX_ITER (`proposer_configuration([])`). Ce refus n'est pas vérifiable par le code sans oracle : un refus à tort est compté comme « faux refus » dans l'évaluation. | Non |
 | C6 | AI Agent | Même graphe sans `search_products` ni `optimize_configuration`. **Observation** : il ne se contente pas d'erreurs « id inconnu » (hypothèse de context.md) ; il devine des ids au format `CPU-001` et **sonde le catalogue via `check_compatibility` / `calculate_total`**, qui lui renvoient attributs et prix. Les outils de vérification servent alors de canal de retrieval détourné, coûteux en appels. | Résultat ≠ hypothèse |
 | C7 | LLM seul | Avec la consigne « n'invente jamais de produit », `gemini-3.5-flash-lite` refuse souvent faute de catalogue (faux refus), au lieu d'halluciner (ce que faisait `gemini-3.5-flash`). Consigne non retouchée pour ne pas biaiser la comparaison. | Observation |
-| C8 | Naive RAG | Prix et stock ajoutés au contexte **depuis le JSON** (pas depuis l'index). Le top-12 sémantique ne couvre souvent pas les 7 catégories : limite structurelle observée. | Non |
+| C8 | Naive RAG | Prix et stock ajoutés au contexte **depuis le JSON** (pas depuis l'index). **v1** : top-12 global, qui ne couvrait pas les 7 catégories (0 % de succès sur les requêtes faisables). **v2 (demande du binôme)** : 7 recherches FAISS filtrées par catégorie, k = 3 chacune (21 fiches), puis un seul appel LLM, toujours sans vérification. | Écart à demarche.md (k ≈ 10-14 global) |
 | C9 | Besoins de l'Agentic RAG | Extraits par le LLM (nœud `planifier`) ; l'évaluation, elle, vérifie toujours avec les besoins de référence de `test_queries.json`. | Non |
 
 ## Phase D — Évaluation
@@ -59,9 +59,11 @@ Ce fichier consigne les écarts par rapport à `context.md` / `demarche.md` et l
 | E2 | Règles affichées | Recalculées par `check_rules` dans l'interface, indépendamment de ce qu'affirme le système. |
 | E3 | Test | `tests/test_app.py` exécute l'application avec `streamlit.testing` en mode rejeu. |
 | D6 | Latence | La synthèse affiche la **médiane** par répétition et le **maximum** : une exécution de l'AI Agent (S10, rép. 2) a duré ≈ 15 460 s à cause des nouvelles tentatives automatiques pendant l'épuisement du quota. Valeur conservée dans `results.csv`, non masquée. |
-| D7 | Incohérence S03 (jeu d'origine) | `stockage_min_go = 1000` alors que le texte de S03 (« PC gaming 4K, budget 6000 TND, 32 Go RAM ») ne mentionne pas de stockage. Un système qui suit le texte peut violer `B_STOCKAGE`. Champ d'origine non modifié ; à corriger dans le texte de la requête si le binôme le souhaite. |
+| D7 | Incohérence S03 (jeu d'origine) | `stockage_min_go = 1000` alors que le texte de S03 (« PC gaming 4K, budget 6000 TND, 32 Go RAM ») ne mentionne pas de stockage. Un système qui suit le texte peut violer `B_STOCKAGE`. **Corrigé à la demande du binôme** : texte devenu « PC gaming 4K, budget 6000 TND, 32 Go RAM et 1 To de stockage » ; aucun autre champ modifié. |
 | D8 | Quota Gemini | Palier gratuit : **500 requêtes / jour / modèle** pour `gemini-3.5-flash-lite`. L'évaluation complète demande ≈ 1 200 appels : elle s'étale sur plusieurs jours (le cache permet de reprendre là où l'on s'est arrêté) ou nécessite un palier payant. `--cache-seul` produit la synthèse sans aucun appel. |
 | D9 | Erreurs techniques | Exclues des critères (elles mesurent le fournisseur, pas l'architecture) et comptées dans la colonne « Erreurs techniques (exclues) » ; le nombre d'exécutions abouties est indiqué en tête de la synthèse. |
+| D10 | Succès séparé | « Succès global » remplacé par deux colonnes : **succès sur les requêtes faisables** (configuration réellement valide) et **refus correct sur les requêtes infaisables**. Un système qui refuse tout ne peut plus paraître correct. |
+| D11 | Invalidation ciblée du cache | Après les corrections C8 et D7 : suppression de toutes les exécutions `naive_rag` et de toutes les exécutions de S03 (31 fichiers de `results/runs/`, plus leurs 16 copies dans `demo_cache/`). Le reste du cache est conservé (61 exécutions). `llm_cache/` n'a pas été touché : les prompts modifiés ne correspondent plus à aucune entrée. |
 
 ## Phase F — Vérification finale
 
@@ -73,3 +75,7 @@ Ce fichier consigne les écarts par rapport à `context.md` / `demarche.md` et l
 | F4 | `streamlit run app.py` (serveur headless, `/_stcore/health`) | OK ; mode rejeu testé par `tests/test_app.py` |
 | F5 | Mode direct | Validé par la CLI sur le vrai LLM (même fonction `executer`) ; à revérifier dans l'interface après remise à zéro du quota |
 | F6 | Évaluation complète | **Incomplète : 92/156 exécutions** (quota journalier). À relancer avec `python -m scripts.eval` |
+
+## Modification de context.md
+
+À la demande du binôme, une note a été ajoutée dans `context.md`, section 7 : l'AI Agent sonde le catalogue via les identifiants prévisibles. C'est un résultat observé, pas une hypothèse.

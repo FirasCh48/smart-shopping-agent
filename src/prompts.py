@@ -27,7 +27,7 @@ Cite dans sources_ids les identifiants des fiches produits sur lesquelles tu t'a
 CONSIGNE_REPONSE = ("Donne maintenant ta réponse finale au format demandé. "
                     "Le total annoncé doit être la somme exacte des prix des pièces proposées.")
 
-AJOUT_NAIVE_RAG = ("Voici les fiches produits les plus pertinentes trouvées dans le catalogue "
+AJOUT_NAIVE_RAG = ("Voici, pour chaque catégorie, les fiches produits les plus pertinentes trouvées dans le catalogue "
                    "(identifiant, prix et stock issus du catalogue) :\n\n{contexte}")
 
 AJOUT_AGENT = """Tu disposes d'outils. Travaille ainsi :

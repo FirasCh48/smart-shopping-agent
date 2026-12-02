@@ -10,7 +10,7 @@ Mesurer, sur un même jeu de requêtes, ce qu'apporte et ce que coûte chaque ni
 | Système | Accès au catalogue | Outils | Boucle |
 |---|---|---|---|
 | **LLM seul** | non | non | non |
-| **Naive RAG** | top-12 fiches FAISS dans le prompt | non | non |
+| **Naive RAG** | 7 recherches FAISS (une par catégorie, k = 3) → 21 fiches dans le prompt | non | non |
 | **AI Agent** | non | `check_compatibility`, `calculate_total` | oui (≤ 5) |
 | **Agentic RAG** | via `search_products` | les 4 outils | oui (≤ 5) |
 
@@ -117,30 +117,32 @@ Les résultats sont écrits dans `results/` (`results.csv`, `results_summary.md`
 
 ## Évaluation
 
-Critères calculés par le code : exactitude des ids et des prix annoncés, respect des contraintes (budget et besoins), nombre de violations de compatibilité, fidélité aux sources (chaque pièce proposée citée dans `sources_ids` et vérifiable), refus honnête sur S05/S06/S10, faux refus, écart au coût minimal de l'oracle, latence, appels LLM, tokens.
+Critères calculés par le code : exactitude des ids et des prix annoncés, respect des contraintes (budget et besoins), nombre de violations de compatibilité, fidélité aux sources (chaque pièce proposée citée dans `sources_ids` et vérifiable), succès sur les requêtes faisables et refus correct sur les infaisables (S05, S06, S10) **mesurés séparément**, faux refus, écart au coût minimal de l'oracle, latence, appels LLM, tokens.
 
 ## Résultats
 
-> **Résultats intermédiaires** : 92 exécutions abouties sur 156 prévues. Le quota gratuit de Gemini (500 requêtes/jour/modèle) a été atteint pendant la 3ᵉ répétition. Relancer `python -m scripts.eval` après la remise à zéro du quota : les exécutions en cache ne sont pas refaites. Tableau complet et à jour : [results/results_summary.md](results/results_summary.md).
+> **Résultats intermédiaires** : 61 exécutions abouties sur 156 prévues. Le quota gratuit de Gemini (500 requêtes/jour/modèle) a été atteint. Les exécutions du Naive RAG (passé à une recherche par catégorie) et celles de S03 (texte corrigé) ont été invalidées et restent à relancer. Commande : `python -m scripts.eval` (seules les exécutions absentes du cache sont faites). Tableau à jour : [results/results_summary.md](results/results_summary.md).
 
-Modèle : `google_genai / gemini-3.5-flash-lite`, température 0 ; 13 requêtes (10 faisables, 3 infaisables).
+Modèle : `google_genai / gemini-3.5-flash-lite`, température 0 ; 13 requêtes (10 faisables, 3 infaisables : S05, S06, S10).
 
-| Système | Succès global | Exactitude ids / prix | Violations / config | Refus honnête (S05, S06, S10) | Faux refus | Écart à l'optimum | Latence médiane | Appels LLM | Tokens |
+| Système | Succès, requêtes faisables | Refus correct, requêtes infaisables | Exactitude ids / prix | Violations / config | Faux refus | Écart à l'optimum | Latence médiane | Appels LLM | Tokens |
 |---|---|---|---|---|---|---|---|---|---|
-| LLM seul | 25 % | — (refuse presque toujours) | — | 100 % | 95 % | — | 1,1 s | 1 | ≈ 520 |
-| Naive RAG | 24 % | — (ne propose jamais) | — | 100 % | 100 % | — | 1,4 s | 1 | ≈ 1 870 |
-| AI Agent | 89 % | 100 % / 100 % | 0 | 100 % | 8 % | +283 TND | 30 s | ≈ 10 | ≈ 17 700 |
-| **Agentic RAG** | **96 %** | **100 % / 100 %** | **0** | **100 %** | 5 % | +315 TND | 13 s | ≈ 9 | ≈ 35 100 |
+| LLM seul | 0 % | 100 % | — (refuse presque toujours) | — | 94 % | — | 1,1 s | 1 | ≈ 520 |
+| Naive RAG | _à relancer_ | _à relancer_ | | | | | | 1 | |
+| AI Agent | 90 % | 100 % | 100 % / 100 % | 0 | 10 % | +250 TND | 30 s | ≈ 9 | ≈ 16 600 |
+| **Agentic RAG** | **95 %** | **100 %** | **100 % / 100 %** | **0** | 5 % | +286 TND | 18 s | ≈ 9 | ≈ 36 000 |
+
+Le succès est mesuré **séparément** sur les deux populations. Un système qui refuse tout obtient 100 % sur les requêtes infaisables et 0 % sur les requêtes faisables (cas du LLM seul) : un score global unique masquerait ce comportement.
 
 ![Comparaison](results/comparaison.png)
 
 **Lecture**
 
-- **LLM seul** : sans catalogue, `gemini-3.5-flash-lite` refuse presque toujours. Son « succès » ne vient que des requêtes infaisables, où refuser est la bonne réponse. Avec `gemini-3.5-flash`, il inventait au contraire une configuration incompatible (3 violations sur S04).
-- **Naive RAG** : les 12 fiches les plus proches ne couvrent pas les 7 catégories (beaucoup de GPU et de boîtiers, peu de cartes mères ou de RAM). Le modèle conclut alors qu'il manque des pièces. C'est la limite structurelle d'un top-k unique.
-- **AI Agent** : contrairement à l'hypothèse de départ, il ne s'arrête pas aux « id inconnu ». Il devine des ids au format `CPU-001` et **sonde le catalogue via `check_compatibility` et `calculate_total`**, qui lui renvoient attributs et prix. Les outils de vérification deviennent un canal de recherche détourné. Le procédé est efficace sur un catalogue de 50 produits aux ids séquentiels, mais il ne passerait pas à l'échelle et sa latence est la plus instable.
-- **Agentic RAG** : seul système à cumuler 0 violation, prix exacts et refus honnête. Il reste des **échecs visibles** : un faux refus sur S07 (raisonnement erroné sur les sockets). Il ne trouve pas non plus l'optimum (+315 TND en moyenne : il sait respecter les contraintes, pas minimiser le coût).
-- **Coût** : l'agentique multiplie par environ 9 les appels LLM et par 20 à 70 les tokens par rapport aux systèmes à un seul appel.
+- **LLM seul** : sans catalogue, `gemini-3.5-flash-lite` refuse presque toujours. Il réussit donc les requêtes infaisables « par défaut » et échoue sur toutes les faisables. Avec `gemini-3.5-flash`, il inventait au contraire une configuration incompatible (3 violations sur S04).
+- **Naive RAG** : dans sa première version (top-12 global), les fiches récupérées ne couvraient pas les 7 catégories (beaucoup de GPU et de boîtiers, peu de cartes mères ou de RAM), et le modèle concluait qu'il manquait des pièces (0 % de succès sur les requêtes faisables). Il utilise désormais **7 recherches FAISS (une par catégorie, k = 3)**, soit 21 fiches, puis un seul appel LLM, toujours sans vérification. Résultats à relancer.
+- **AI Agent** : contrairement à l'hypothèse de départ, il ne s'arrête pas aux « id inconnu ». Il **sonde le catalogue via les identifiants prévisibles** (`CPU-001`…) : `check_compatibility` et `calculate_total` lui renvoient attributs et prix. Les outils de vérification deviennent un canal de recherche détourné. Le procédé est efficace sur 50 produits aux ids séquentiels, mais ne serait pas transposable à un vrai catalogue, et sa latence est la plus instable.
+- **Agentic RAG** : seul système à cumuler 0 violation, prix exacts et refus correct. Il reste des **échecs visibles** : un faux refus sur S07 (raisonnement erroné sur les sockets). Il ne trouve pas non plus l'optimum (environ +290 TND en moyenne : il respecte les contraintes, sans minimiser le coût).
+- **Coût** : l'agentique multiplie par environ 9 les appels LLM et par 30 à 70 les tokens par rapport aux systèmes à un seul appel.
 
 ## Limites et hypothèses
 

@@ -87,6 +87,8 @@ Ce n'est pas un produit : c'est un **support de démonstration** pour 15 min d'e
 
 **[Défaut]** L'AI Agent ne reçoit **pas** d'outil de recherche : il doit proposer des ids de mémoire. Les erreurs « id inconnu » qui en résultent illustrent la limite d'un agent sans retrieval.
 
+> **Note — résultat observé (évaluation du 2026-12-02, `gemini-3.5-flash-lite`), et non une hypothèse** : l'AI Agent ne se limite pas à des erreurs « id inconnu ». Il **sonde le catalogue via les identifiants prévisibles** (`CPU-001`, `MB-001`, … de format séquentiel) : il propose des ids devinés, et `check_compatibility` et `calculate_total` lui renvoient en retour attributs, violations et prix. Les outils de vérification deviennent ainsi un canal de recherche détourné. C'est efficace sur ce petit catalogue aux ids séquentiels, mais coûteux en appels et non transposable à un catalogue réel aux identifiants non prévisibles.
+
 Les 4 systèmes renvoient la **même sortie structurée** : `ids`, `total_annonce_tnd`, `configuration_valide_annoncee`, `justification`, `sources_ids`, ainsi que les métriques `nb_appels_llm`, `tokens`, `latence_s`.
 
 ## 8. Critères de succès

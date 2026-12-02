@@ -49,7 +49,7 @@ CATEGORIE_ALIAS = {
 
 # --- Agent ------------------------------------------------------------------
 MAX_ITER = 5            # itérations max de la boucle de correction
-TOP_K_NAIVE = 12        # fiches injectées dans le prompt du Naive RAG
+TOP_K_NAIVE_PAR_CATEGORIE = 3  # Naive RAG : fiches par catégorie (7 recherches -> 21 fiches)
 TOP_K_OUTIL = 5         # produits renvoyés par search_products
 
 # --- Embeddings -------------------------------------------------------------
