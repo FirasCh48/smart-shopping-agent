@@ -1,0 +1,45 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Contrainte bloquante : aucune configuration complète à 7 pièces n'est possible avec le catalogue fourni car il manque des catégories essentielles telles que la carte mère, la RAM, le stockage et l'alimentation compatibles.",
+  "sources_ids": [
+    "CPU-001",
+    "CPU-002",
+    "CPU-003",
+    "CPU-004",
+    "CPU-005",
+    "CPU-006",
+    "CPU-007",
+    "CPU-008",
+    "GPU-003",
+    "GPU-008",
+    "PSU-003",
+    "CASE-001"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1998,
+  "latence_s": 1.058,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "GPU-003",
+        "CPU-006",
+        "GPU-008",
+        "CPU-001",
+        "CPU-007",
+        "CPU-004",
+        "CPU-002",
+        "PSU-003",
+        "CPU-003",
+        "CPU-005",
+        "CPU-008",
+        "CASE-001"
+      ]
+    }
+  ],
+  "erreur": null
+}

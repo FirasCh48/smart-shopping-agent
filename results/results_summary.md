@@ -1,0 +1,12 @@
+# Synthèse — 13 requêtes × 3 répétition(s)
+
+Catalogue fictif, règles heuristiques. Modèle : google_genai / gemini-3.5-flash-lite, température 0.
+Exécutions abouties : 92 sur 156 prévues (erreurs techniques et exécutions manquantes exclues des critères).
+Valeurs : moyenne ± écart-type entre répétitions.
+
+| Système     |   Exécutions | Succès global (%)   | Exactitude ids (%)   | Prix exacts (%)   | Respect contraintes (%)   | Violations / config   | Fidélité sources (%)   | Refus honnête (%)   | Faux refus (%)   | Écart optimum (TND)   | Latence médiane (s)   |   Latence max (s) | Appels LLM   | Tokens            |   Erreurs techniques (exclues) |
+|:------------|-------------:|:--------------------|:---------------------|:------------------|:--------------------------|:----------------------|:-----------------------|:--------------------|:-----------------|:----------------------|:----------------------|------------------:|:-------------|:------------------|-------------------------------:|
+| LLM seul    |           24 | 25.0 ± 0.0          | 100.0                | 0.0               | 100.0                     | 1.0                   | 0.0                    | 100.0 ± 0.0         | 94.5 ± 7.8       | —                     | 1.1 ± 0.3             |                10 | 1.0 ± 0.0    | 518.2 ± 5.7       |                              0 |
+| Naive RAG   |           25 | 24.1 ± 1.3          | —                    | —                 | —                         | —                     | 100.0 ± 0.0            | 100.0 ± 0.0         | 100.0 ± 0.0      | —                     | 1.4 ± 0.1             |                19 | 1.0 ± 0.0    | 1869.7 ± 4.9      |                              0 |
+| AI Agent    |           19 | 89.2 ± 2.4          | 100.0 ± 0.0          | 100.0 ± 0.0       | 93.8 ± 8.8                | 0.0 ± 0.0             | 100.0 ± 0.0            | 100.0 ± 0.0         | 8.3 ± 11.8       | 282.6 ± 50.1          | 30.1 ± 28.9           |             15460 | 9.9 ± 1.5    | 17650.4 ± 6739.7  |                              0 |
+| Agentic RAG |           24 | 96.2 ± 5.4          | 100.0 ± 0.0          | 100.0 ± 0.0       | 100.0 ± 0.0               | 0.0 ± 0.0             | 100.0 ± 0.0            | 100.0 ± 0.0         | 5.0 ± 7.1        | 314.6 ± 39.5          | 12.9 ± 4.7            |                70 | 9.2 ± 1.4    | 35109.7 ± 10461.5 |                              0 |

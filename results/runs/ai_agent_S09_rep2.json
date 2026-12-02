@@ -1,0 +1,329 @@
+{
+  "ids": [
+    "CPU-002",
+    "MB-003",
+    "RAM-002",
+    "GPU-003",
+    "SSD-003",
+    "PSU-002",
+    "CASE-002"
+  ],
+  "total_annonce_tnd": 3020.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration 1440p (GPU-003) avec SSD 2 To (SSD-003), toutes les compatibilités et le stock validés, pour un total de 3020 TND (en dessous du budget de 3500 TND).",
+  "sources_ids": [
+    "CPU-002",
+    "MB-003",
+    "RAM-002",
+    "GPU-003",
+    "SSD-003",
+    "PSU-002",
+    "CASE-002"
+  ],
+  "systeme": "ai_agent",
+  "nb_appels_llm": 9,
+  "tokens": 12022,
+  "latence_s": 50.958,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 3500.0,
+        "niveau_min": "1440p",
+        "compact": false,
+        "ram_min_go": 16,
+        "stockage_min_go": 2000,
+        "coeurs_min": null
+      },
+      "plan": [
+        "carte graphique 1440p",
+        "processeur gaming",
+        "SSD 2000Go"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-002",
+              "MB-002",
+              "RAM-002",
+              "GPU-002",
+              "SSD-002",
+              "PSU-002",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-002",
+          "MB-002",
+          "RAM-002",
+          "GPU-002",
+          "SSD-002",
+          "PSU-002",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R3_FORMAT\", \"message\": \"Le boîtier CASE-002 n'accepte pas le format ATX de MB-002 (acceptés : ['mATX', 'ITX']).\", \"ids\": [\"MB-002\", \"CASE-002\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 2,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-002",
+              "SSD-002",
+              "PSU-002",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-002",
+          "MB-003",
+          "RAM-002",
+          "GPU-002",
+          "SSD-002",
+          "PSU-002",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 3,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-002",
+              "SSD-002",
+              "PSU-002",
+              "CASE-002"
+            ],
+            "budget": 3500
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-002",
+          "MB-003",
+          "RAM-002",
+          "GPU-002",
+          "SSD-002",
+          "PSU-002",
+          "CASE-002"
+        ],
+        "budget": 3500
+      },
+      "resultat": "{\"total_tnd\": 2470, \"detail\": {\"CPU-002\": 460, \"MB-003\": 430, \"RAM-002\": 220, \"GPU-002\": 820, \"SSD-002\": 170, \"PSU-002\": 180, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 3500.0, \"ecart_tnd\": 1030.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 4,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "justification": "Configuration 1440p validée respectant toutes les contraintes de compatibilité et de stock, avec un SSD de 2 To, pour un total de 2470 TND (sous le budget de 3500 TND).",
+            "ids": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-002",
+              "SSD-002",
+              "PSU-002",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [
+        "CPU-002",
+        "MB-003",
+        "RAM-002",
+        "GPU-002",
+        "SSD-002",
+        "PSU-002",
+        "CASE-002"
+      ],
+      "violations": [
+        {
+          "code": "B_NIVEAU",
+          "message": "GPU GPU-002 de niveau 1080p < 1440p demandé.",
+          "ids": [
+            "GPU-002"
+          ]
+        },
+        {
+          "code": "B_STOCKAGE",
+          "message": "Stockage SSD-002 : 1000 Go < 2000 Go demandés.",
+          "ids": [
+            "SSD-002"
+          ]
+        }
+      ],
+      "statut": "en_cours"
+    },
+    {
+      "etape": "agent",
+      "pas": 5,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-003",
+              "SSD-003",
+              "PSU-002",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-002",
+          "MB-003",
+          "RAM-002",
+          "GPU-003",
+          "SSD-003",
+          "PSU-002",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 6,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-003",
+              "SSD-003",
+              "PSU-002",
+              "CASE-002"
+            ],
+            "budget": 3500
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-002",
+          "MB-003",
+          "RAM-002",
+          "GPU-003",
+          "SSD-003",
+          "PSU-002",
+          "CASE-002"
+        ],
+        "budget": 3500
+      },
+      "resultat": "{\"total_tnd\": 3020, \"detail\": {\"CPU-002\": 460, \"MB-003\": 430, \"RAM-002\": 220, \"GPU-003\": 1250, \"SSD-003\": 290, \"PSU-002\": 180, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 3500.0, \"ecart_tnd\": 480.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 7,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "ids": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-003",
+              "SSD-003",
+              "PSU-002",
+              "CASE-002"
+            ],
+            "justification": "Configuration 1440p (GPU-003) avec SSD 2 To (SSD-003), toutes les compatibilités et le stock validés, pour un total de 3020 TND (en dessous du budget de 3500 TND)."
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 2,
+      "proposition": [
+        "CPU-002",
+        "MB-003",
+        "RAM-002",
+        "GPU-003",
+        "SSD-003",
+        "PSU-002",
+        "CASE-002"
+      ],
+      "violations": [],
+      "statut": "valide"
+    },
+    {
+      "etape": "repondre",
+      "statut": "valide",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

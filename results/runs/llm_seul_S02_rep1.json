@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue SimuPC n'a été fourni pour identifier les pièces et assembler une configuration respectant les contraintes.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 523,
+  "latence_s": 0.874,
+  "trace": [],
+  "erreur": null
+}

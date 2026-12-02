@@ -1,0 +1,79 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Le budget de 2000 TND est insuffisant pour un PC 4K compact. Le GPU 4K le moins cher dépasse déjà le budget global.",
+  "sources_ids": [],
+  "systeme": "agentic_rag",
+  "nb_appels_llm": 4,
+  "tokens": 4283,
+  "latence_s": 3.139,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 2000.0,
+        "niveau_min": "4K",
+        "compact": true,
+        "ram_min_go": 16,
+        "stockage_min_go": 500,
+        "coeurs_min": null
+      },
+      "plan": [
+        "PC compact 4K"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "categorie": "gpu",
+            "query": "4K",
+            "inclure_rupture": false
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "categorie": "gpu",
+        "query": "4K",
+        "inclure_rupture": false
+      },
+      "resultat": "[{\"id\": \"GPU-009\", \"modele\": \"Vision 4K Compact\", \"prix_tnd\": 2500, \"stock\": 2, \"tdp_w\": 300, \"longueur_mm\": 280, \"vram_go\": 16, \"niveau\": \"4K\", \"cat\": \"gpu\", \"score\": 0.589, \"extrait\": \"Carte graphique 4K au format court : la seule capable de jouer en 4K dans un boîtier compact. Limite : demande une alimentation solide.\"}, {\"id\": \"GPU-006\", \"modele\": \"Vision 4K\", \"prix_tnd\": 2200, \"stock\": 4, \"tdp_w\": 320, \"longueur_mm\": 310, \"vram_go\": 16, \"niveau\": \"4K\", \"cat\": \"gpu\", \"score\": 0.578, \"extrait\": \"Carte graphique pour jouer en 4K. Puissante et polyvalente, elle tient dans une tour moyenne. Limite : demande une alimentation conséquente, trop longue pour les petits boîtiers.\"}, {\"id\": \"GPU-007\", \"modele\": \"Vision 4K Ultra\", \"prix_tnd\": 3200, \"stock\": 3, \"tdp_w\": 420, \"longueur_mm\": 350, \"vram_go\": 24, \"niveau\": \"4K\", \"cat\": \"gpu\", \"score\": 0.486, \"extrait\": \"La carte graphique la plus puissante du catalogue : 4K ultra, 24 Go de VRAM, sans compromis. Le choix idéal pour le meilleur PC gaming possible. Limite : très longue, très gourmande en énergie et la plus chère du catalogue.\"}, {\"id\": \"GPU-003\", \"modele\": \"Vision 1440 Compact\", \"prix_tnd\": 1250, \"stock\": 6, \"tdp_w\": 220, \"longueur_mm\": 260, \"vram_go\": 12, \"niveau\": \"1440p\", \"cat\": \"gpu\", \"score\": 0.426, \"extrait\": \"Carte graphique pour jouer en 1440p, au format court : idéale pour un PC compact. Bon rapport qualité-prix en QHD. Limite : pas destinée au 4K.\"}, {\"id\": \"GPU-004\", \"modele\": \"Vision 1440 Long\", \"prix_tnd\": 1100,…"
+    },
+    {
+      "etape": "agent",
+      "pas": 2,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "ids": [],
+            "justification": "Le budget de 2000 TND est insuffisant pour un PC 4K compact. Rien que le GPU 4K compact le moins cher (GPU-009) coûte 2500 TND à lui seul, ce qui dépasse déjà le budget global."
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [],
+      "violations": [],
+      "statut": "refus_agent"
+    },
+    {
+      "etape": "repondre",
+      "statut": "refus_agent",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

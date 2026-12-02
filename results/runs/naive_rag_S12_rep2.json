@@ -1,0 +1,32 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration complète n'est possible avec le catalogue fourni car il manque des pièces indispensables telles que le CPU, la carte mère et la RAM.",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1727,
+  "latence_s": 1.304,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "SSD-006",
+        "SSD-004",
+        "PSU-002",
+        "PSU-003",
+        "SSD-001",
+        "SSD-002",
+        "CASE-001",
+        "GPU-008",
+        "GPU-001",
+        "GPU-003",
+        "CASE-006",
+        "GPU-002"
+      ]
+    }
+  ],
+  "erreur": null
+}

@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue de produits n'a été fourni pour vérifier la compatibilité, les prix et les stocks afin de proposer une configuration valide.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 511,
+  "latence_s": 1.687,
+  "trace": [],
+  "erreur": null
+}

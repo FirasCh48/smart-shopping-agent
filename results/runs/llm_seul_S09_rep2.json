@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue SimuPC n'a été fourni pour assembler une configuration respectant le budget, la résolution 1440p et le stockage de 2 To.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 524,
+  "latence_s": 1.237,
+  "trace": [],
+  "erreur": null
+}

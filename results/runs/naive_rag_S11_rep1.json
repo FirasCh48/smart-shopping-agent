@@ -1,0 +1,41 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration valide ne peut être proposée car les composants nécessaires pour répondre au besoin (processeur d'au moins 8 cœurs, RAM 32 Go, GPU 1440p) avec les cartes mères, alimentations, stockages et boîtiers compatibles ne sont pas tous disponibles simultanément en stock dans le catalogue.",
+  "sources_ids": [
+    "CPU-003",
+    "CPU-005",
+    "CPU-006",
+    "CPU-008",
+    "GPU-003",
+    "GPU-008",
+    "RAM-002",
+    "RAM-007"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2045,
+  "latence_s": 1.45,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-006",
+        "CPU-005",
+        "CPU-004",
+        "CPU-007",
+        "CPU-002",
+        "CPU-003",
+        "GPU-008",
+        "GPU-003",
+        "RAM-002",
+        "RAM-007",
+        "CPU-008"
+      ]
+    }
+  ],
+  "erreur": null
+}

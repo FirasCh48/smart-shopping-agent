@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration valide n'a pu être trouvée car aucun catalogue produit n'a été fourni dans le contexte pour effectuer la sélection.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 511,
+  "latence_s": 1.113,
+  "trace": [],
+  "erreur": null
+}

@@ -1,0 +1,36 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Impossible de composer une configuration complète et valide pour un PC gaming 4K avec le catalogue actuel, car il manque des pièces indispensables en stock (notamment la carte mère, le GPU 4K adéquat, le stockage et le boîtier).",
+  "sources_ids": [
+    "GPU-007",
+    "PSU-003",
+    "RAM-005"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1823,
+  "latence_s": 1.33,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "RAM-005",
+        "RAM-007",
+        "RAM-002",
+        "RAM-004",
+        "RAM-001",
+        "CPU-004",
+        "CPU-001",
+        "RAM-006",
+        "RAM-003",
+        "CPU-007",
+        "GPU-007",
+        "PSU-003"
+      ]
+    }
+  ],
+  "erreur": null
+}

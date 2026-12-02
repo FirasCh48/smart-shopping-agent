@@ -1,0 +1,242 @@
+{
+  "ids": [
+    "CPU-004",
+    "MB-004",
+    "RAM-004",
+    "GPU-003",
+    "SSD-003",
+    "PSU-003",
+    "CASE-002"
+  ],
+  "total_annonce_tnd": 3170.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration validée pour le 1440p avec 2 To de stockage, respectant toutes les contraintes techniques et restant dans le budget de 3500 TND (total : 3170 TND).",
+  "sources_ids": [
+    "CPU-004",
+    "MB-004",
+    "RAM-004",
+    "GPU-003",
+    "SSD-003",
+    "PSU-003",
+    "CASE-002"
+  ],
+  "systeme": "ai_agent",
+  "nb_appels_llm": 7,
+  "tokens": 8220,
+  "latence_s": 6.18,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 3500.0,
+        "niveau_min": "1440p",
+        "compact": false,
+        "ram_min_go": 16,
+        "stockage_min_go": 2000,
+        "coeurs_min": null
+      },
+      "plan": [
+        "carte graphique 1440p",
+        "processeur gaming",
+        "carte mere",
+        "memoire ram 16go",
+        "ssd 2to",
+        "boitier pc",
+        "alimentation pc"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-004",
+              "MB-003",
+              "RAM-002",
+              "GPU-003",
+              "SSD-003",
+              "PSU-003",
+              "CASE-001"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-004",
+          "MB-003",
+          "RAM-002",
+          "GPU-003",
+          "SSD-003",
+          "PSU-003",
+          "CASE-001"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R1_SOCKET\", \"message\": \"Socket incompatible : CPU-004 (S5) ≠ MB-003 (S4).\", \"ids\": [\"CPU-004\", \"MB-003\"]}, {\"code\": \"R4_LONGUEUR_GPU\", \"message\": \"GPU GPU-003 trop long (260 mm) pour CASE-001 (max 240 mm).\", \"ids\": [\"GPU-003\", \"CASE-001\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 2,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-004",
+              "MB-004",
+              "RAM-002",
+              "GPU-003",
+              "SSD-003",
+              "PSU-003",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-004",
+          "MB-004",
+          "RAM-002",
+          "GPU-003",
+          "SSD-003",
+          "PSU-003",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R2_TYPE_RAM\", \"message\": \"Type de RAM incompatible : RAM-002 (DDR4) ≠ MB-004 (DDR5).\", \"ids\": [\"RAM-002\", \"MB-004\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 3,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-004",
+              "MB-004",
+              "RAM-004",
+              "GPU-003",
+              "SSD-003",
+              "PSU-003",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-004",
+          "MB-004",
+          "RAM-004",
+          "GPU-003",
+          "SSD-003",
+          "PSU-003",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 4,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "budget": 3500,
+            "configuration": [
+              "CPU-004",
+              "MB-004",
+              "RAM-004",
+              "GPU-003",
+              "SSD-003",
+              "PSU-003",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "budget": 3500,
+        "configuration": [
+          "CPU-004",
+          "MB-004",
+          "RAM-004",
+          "GPU-003",
+          "SSD-003",
+          "PSU-003",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"total_tnd\": 3170, \"detail\": {\"CPU-004\": 620, \"MB-004\": 420, \"RAM-004\": 170, \"GPU-003\": 1250, \"SSD-003\": 290, \"PSU-003\": 230, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 3500.0, \"ecart_tnd\": 330.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 5,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "justification": "Configuration validée pour le 1440p avec 2 To de stockage, respectant toutes les contraintes techniques (sockets, RAM DDR5, dimensions du boîtier et puissance d'alimentation) et restant dans le budget de 3500 TND (total : 3170 TND).",
+            "ids": [
+              "CPU-004",
+              "MB-004",
+              "RAM-004",
+              "GPU-003",
+              "SSD-003",
+              "PSU-003",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [
+        "CPU-004",
+        "MB-004",
+        "RAM-004",
+        "GPU-003",
+        "SSD-003",
+        "PSU-003",
+        "CASE-002"
+      ],
+      "violations": [],
+      "statut": "valide"
+    },
+    {
+      "etape": "repondre",
+      "statut": "valide",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

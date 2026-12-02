@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Le budget de 500 TND est insuffisant pour assembler un PC gaming 1440p valide avec toutes les pièces requises.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 512,
+  "latence_s": 9.825,
+  "trace": [],
+  "erreur": null
+}

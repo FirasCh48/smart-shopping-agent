@@ -1,0 +1,32 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration valide n'a pu être proposée car le catalogue fourni est incomplet et ne contient pas l'ensemble des pièces nécessaires (notamment la carte mère, le GPU, le stockage SSD et le boîtier compatibles avec un PC gaming 1440p compact).",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1789,
+  "latence_s": 1.365,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "RAM-002",
+        "RAM-005",
+        "RAM-007",
+        "CPU-001",
+        "RAM-004",
+        "CPU-004",
+        "RAM-001",
+        "PSU-003",
+        "PSU-002",
+        "CPU-007",
+        "CPU-002",
+        "CPU-006"
+      ]
+    }
+  ],
+  "erreur": null
+}

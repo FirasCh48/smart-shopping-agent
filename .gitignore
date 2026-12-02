@@ -8,3 +8,6 @@ __pycache__/
 index_faiss/
 llm_cache/
 traces/
+results/*.log
+results/eval_log.txt
+.venv_clean/

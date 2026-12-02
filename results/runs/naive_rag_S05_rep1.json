@@ -1,0 +1,32 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Budget insuffisant pour une configuration 1440p (le GPU 1440p en stock est à 850 TND ou le catalogue manque de pièces complètes en stock dans ce budget).",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1782,
+  "latence_s": 0.867,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "CPU-007",
+        "PSU-006",
+        "PSU-003",
+        "CPU-006",
+        "CPU-004",
+        "CPU-001",
+        "PSU-002",
+        "GPU-008",
+        "CPU-002",
+        "SSD-002",
+        "SSD-005",
+        "CPU-005"
+      ]
+    }
+  ],
+  "erreur": null
+}

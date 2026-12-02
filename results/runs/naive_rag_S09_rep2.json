@@ -1,0 +1,32 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Contrainte bloquante : aucune configuration complète à 7 pièces n'est possible avec les fiches produits actuellement disponibles dans le catalogue (manque des catégories carte mère, RAM, boîtier et SSD de 2 To en stock).",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1823,
+  "latence_s": 1.241,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "PSU-003",
+        "CPU-001",
+        "PSU-006",
+        "CPU-006",
+        "GPU-003",
+        "CPU-004",
+        "GPU-008",
+        "CPU-007",
+        "PSU-002",
+        "SSD-002",
+        "CPU-002",
+        "CPU-003"
+      ]
+    }
+  ],
+  "erreur": null
+}

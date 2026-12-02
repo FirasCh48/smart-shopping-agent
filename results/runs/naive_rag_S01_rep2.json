@@ -1,0 +1,32 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration valide n'a pu être proposée car les composants nécessaires pour une configuration complète (carte mère, RAM, stockage, boîtier) sont absents du catalogue fourni.",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1909,
+  "latence_s": 1.08,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "PSU-002",
+        "CPU-001",
+        "GPU-008",
+        "CPU-004",
+        "GPU-003",
+        "GPU-001",
+        "PSU-003",
+        "CPU-007",
+        "GPU-007",
+        "GPU-005",
+        "CPU-006",
+        "CPU-002"
+      ]
+    }
+  ],
+  "erreur": null
+}

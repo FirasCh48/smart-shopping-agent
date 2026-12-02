@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue de pièces n'a été fourni pour assembler un PC respectant les critères de budget, de stockage et de résolution 1440p.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 521,
+  "latence_s": 1.231,
+  "trace": [],
+  "erreur": null
+}

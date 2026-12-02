@@ -1,0 +1,60 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "La contrainte budgétaire (500 TND) est bloquante car le coût d'un GPU capable de 1440p et des autres composants nécessaires dépasse largement ce montant.",
+  "sources_ids": [],
+  "systeme": "ai_agent",
+  "nb_appels_llm": 3,
+  "tokens": 1974,
+  "latence_s": 2.496,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 500.0,
+        "niveau_min": "1440p",
+        "compact": false,
+        "ram_min_go": 16,
+        "stockage_min_go": 500,
+        "coeurs_min": null
+      },
+      "plan": [
+        "carte graphique 1440p",
+        "processeur",
+        "carte mere",
+        "ram 16gb",
+        "ssd 500gb",
+        "boitier",
+        "alimentation"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "justification": "Aucune configuration valide n'est possible avec un budget de 500 TND, car un GPU capable de 1440p coûte à lui seul bien plus que ce budget total. La contrainte budgétaire (500 TND) est bloquante.",
+            "ids": []
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [],
+      "violations": [],
+      "statut": "refus_agent"
+    },
+    {
+      "etape": "repondre",
+      "statut": "refus_agent",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

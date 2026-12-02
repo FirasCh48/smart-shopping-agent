@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Budget insuffisant pour respecter la contrainte de 32 Go de RAM et un CPU d'au moins 8 cœurs avec les performances GPU requises pour le 1440p.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 558,
+  "latence_s": 1.752,
+  "trace": [],
+  "erreur": null
+}
