@@ -62,3 +62,14 @@ Ce fichier consigne les écarts par rapport à `context.md` / `demarche.md` et l
 | D7 | Incohérence S03 (jeu d'origine) | `stockage_min_go = 1000` alors que le texte de S03 (« PC gaming 4K, budget 6000 TND, 32 Go RAM ») ne mentionne pas de stockage. Un système qui suit le texte peut violer `B_STOCKAGE`. Champ d'origine non modifié ; à corriger dans le texte de la requête si le binôme le souhaite. |
 | D8 | Quota Gemini | Palier gratuit : **500 requêtes / jour / modèle** pour `gemini-3.5-flash-lite`. L'évaluation complète demande ≈ 1 200 appels : elle s'étale sur plusieurs jours (le cache permet de reprendre là où l'on s'est arrêté) ou nécessite un palier payant. `--cache-seul` produit la synthèse sans aucun appel. |
 | D9 | Erreurs techniques | Exclues des critères (elles mesurent le fournisseur, pas l'architecture) et comptées dans la colonne « Erreurs techniques (exclues) » ; le nombre d'exécutions abouties est indiqué en tête de la synthèse. |
+
+## Phase F — Vérification finale
+
+| # | Vérification | Résultat |
+|---|---|---|
+| F1 | Environnement virtuel vierge (`.venv_clean`, Python 3.12.3) + `pip install -r requirements.txt` | OK, `pip check` sans conflit |
+| F2 | `pytest` dans l'environnement vierge | 50 tests réussis |
+| F3 | `validate_catalog`, `oracle`, `eval --dry-run` (servi par le cache) | OK |
+| F4 | `streamlit run app.py` (serveur headless, `/_stcore/health`) | OK ; mode rejeu testé par `tests/test_app.py` |
+| F5 | Mode direct | Validé par la CLI sur le vrai LLM (même fonction `executer`) ; à revérifier dans l'interface après remise à zéro du quota |
+| F6 | Évaluation complète | **Incomplète : 92/156 exécutions** (quota journalier). À relancer avec `python -m scripts.eval` |
