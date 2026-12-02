@@ -1,0 +1,14 @@
+{
+  "requete": "PC 1080p, budget 2200 TND, 32 Go RAM",
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue de pièces n'a été fourni dans le contexte pour assembler la configuration demandée.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 508,
+  "latence_s": 1.079,
+  "trace": [],
+  "erreur": null
+}

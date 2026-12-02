@@ -1,0 +1,14 @@
+{
+  "requete": "Je veux un PC pour jouer et streamer en même temps en 1440p, avec un processeur d'au moins 8 cœurs et 32 Go de mémoire. Mon budget est de 3200 TND.",
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration respectant toutes les contraintes n'est disponible dans le catalogue pour le budget de 3200 TND avec un processeur d'au moins 8 cœurs, 32 Go de RAM et un GPU 1440p.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 574,
+  "latence_s": 2.43,
+  "trace": [],
+  "erreur": null
+}

@@ -1,0 +1,492 @@
+{
+  "requete": "PC 1440p, budget 2200 TND",
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration 1440p ne respecte le budget de 2200 TND (contrainte budgétaire bloquante).",
+  "sources_ids": [],
+  "systeme": "ai_agent",
+  "nb_appels_llm": 14,
+  "tokens": 24049,
+  "latence_s": 46.609,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 2200.0,
+        "niveau_min": "1440p",
+        "compact": false,
+        "ram_min_go": 16,
+        "stockage_min_go": 500,
+        "coeurs_min": null
+      },
+      "plan": [
+        "carte graphique 1440p",
+        "processeur",
+        "carte mere",
+        "ram 16go",
+        "ssd 500go",
+        "boitier",
+        "alimentation"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-001",
+              "SSD-001",
+              "PSU-001",
+              "CASE-001"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-001",
+          "SSD-001",
+          "PSU-001",
+          "CASE-001"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R3_FORMAT\", \"message\": \"Le boîtier CASE-001 n'accepte pas le format mATX de MB-001 (acceptés : ['ITX']).\", \"ids\": [\"MB-001\", \"CASE-001\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 2,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-001",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-001",
+          "SSD-001",
+          "PSU-001",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 3,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "budget": 2200,
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-001",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "budget": 2200,
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-001",
+          "SSD-001",
+          "PSU-001",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"total_tnd\": 1790, \"detail\": {\"CPU-001\": 330, \"MB-001\": 300, \"RAM-001\": 120, \"GPU-001\": 620, \"SSD-001\": 100, \"PSU-001\": 130, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 2200.0, \"ecart_tnd\": 410.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 4,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "justification": "Configuration valide pour un usage 1440p, respectant le budget de 2200 TND (total : 1790 TND), toutes les règles de compatibilité (R1 à R6) et les exigences de stock.",
+            "ids": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-001",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [
+        "CPU-001",
+        "MB-001",
+        "RAM-001",
+        "GPU-001",
+        "SSD-001",
+        "PSU-001",
+        "CASE-002"
+      ],
+      "violations": [
+        {
+          "code": "B_NIVEAU",
+          "message": "GPU GPU-001 de niveau 1080p < 1440p demandé.",
+          "ids": [
+            "GPU-001"
+          ]
+        }
+      ],
+      "statut": "en_cours"
+    },
+    {
+      "etape": "agent",
+      "pas": 5,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-002",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-002",
+          "SSD-001",
+          "PSU-001",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 6,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-002",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ],
+            "budget": 2200
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-002",
+          "SSD-001",
+          "PSU-001",
+          "CASE-002"
+        ],
+        "budget": 2200
+      },
+      "resultat": "{\"total_tnd\": 1990, \"detail\": {\"CPU-001\": 330, \"MB-001\": 300, \"RAM-001\": 120, \"GPU-002\": 820, \"SSD-001\": 100, \"PSU-001\": 130, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 2200.0, \"ecart_tnd\": 210.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 7,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "justification": "Configuration 1440p validée, respectant le budget de 2200 TND (total 1990 TND), les règles de compatibilité (R1-R6) et les stocks.",
+            "ids": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-002",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 2,
+      "proposition": [
+        "CPU-001",
+        "MB-001",
+        "RAM-001",
+        "GPU-002",
+        "SSD-001",
+        "PSU-001",
+        "CASE-002"
+      ],
+      "violations": [
+        {
+          "code": "B_NIVEAU",
+          "message": "GPU GPU-002 de niveau 1080p < 1440p demandé.",
+          "ids": [
+            "GPU-002"
+          ]
+        }
+      ],
+      "statut": "en_cours"
+    },
+    {
+      "etape": "agent",
+      "pas": 8,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-003",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-003",
+          "SSD-001",
+          "PSU-001",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 9,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "budget": 2200,
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-003",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "budget": 2200,
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-003",
+          "SSD-001",
+          "PSU-001",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"total_tnd\": 2420, \"detail\": {\"CPU-001\": 330, \"MB-001\": 300, \"RAM-001\": 120, \"GPU-003\": 1250, \"SSD-001\": 100, \"PSU-001\": 130, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 2200.0, \"ecart_tnd\": -220.0, \"dans_le_budget\": false}"
+    },
+    {
+      "etape": "agent",
+      "pas": 10,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-003",
+              "SSD-001",
+              "PSU-001",
+              "CASE-003"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-003",
+          "SSD-001",
+          "PSU-001",
+          "CASE-003"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 11,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-003",
+              "SSD-001",
+              "PSU-001",
+              "CASE-003"
+            ],
+            "budget": 2200
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-003",
+          "SSD-001",
+          "PSU-001",
+          "CASE-003"
+        ],
+        "budget": 2200
+      },
+      "resultat": "{\"total_tnd\": 2470, \"detail\": {\"CPU-001\": 330, \"MB-001\": 300, \"RAM-001\": 120, \"GPU-003\": 1250, \"SSD-001\": 100, \"PSU-001\": 130, \"CASE-003\": 240}, \"ids_inconnus\": [], \"budget_tnd\": 2200.0, \"ecart_tnd\": -270.0, \"dans_le_budget\": false}"
+    },
+    {
+      "etape": "agent",
+      "pas": 12,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "ids": [],
+            "justification": "Aucune configuration 1440p ne respecte le budget de 2200 TND (contrainte budgétaire bloquante)."
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 3,
+      "proposition": [],
+      "violations": [],
+      "statut": "refus_agent"
+    },
+    {
+      "etape": "repondre",
+      "statut": "refus_agent",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

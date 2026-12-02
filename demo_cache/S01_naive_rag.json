@@ -1,0 +1,33 @@
+{
+  "requete": "PC gaming 1080p, budget 2500 TND",
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Refus : le catalogue fourni ne contient pas l'ensemble des 7 catégories de pièces (carte mère, RAM, stockage, boîtier) nécessaires pour composer un PC complet.",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1908,
+  "latence_s": 19.131,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "PSU-002",
+        "CPU-001",
+        "GPU-008",
+        "CPU-004",
+        "GPU-003",
+        "GPU-001",
+        "PSU-003",
+        "CPU-007",
+        "GPU-007",
+        "GPU-005",
+        "CPU-006",
+        "CPU-002"
+      ]
+    }
+  ],
+  "erreur": null
+}

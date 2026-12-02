@@ -1,0 +1,35 @@
+{
+  "requete": "PC 4K compact, budget 2000 TND",
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Budget insuffisant pour une configuration 4K compacte, le GPU 4K compact le moins cher coûtant déjà 2500 TND, ce qui dépasse le budget total de 2000 TND.",
+  "sources_ids": [
+    "GPU-009"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 1895,
+  "latence_s": 1.222,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k": 12,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-004",
+        "CPU-007",
+        "CPU-002",
+        "CPU-006",
+        "MB-003",
+        "SSD-004",
+        "GPU-009",
+        "GPU-003",
+        "MB-006",
+        "GPU-007",
+        "CPU-003"
+      ]
+    }
+  ],
+  "erreur": null
+}
