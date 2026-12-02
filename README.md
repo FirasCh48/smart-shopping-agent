@@ -121,16 +121,18 @@ Critères calculés par le code : exactitude des ids et des prix annoncés, resp
 
 ## Résultats
 
-> **Résultats intermédiaires** : 61 exécutions abouties sur 156 prévues. Le quota gratuit de Gemini (500 requêtes/jour/modèle) a été atteint. Les exécutions du Naive RAG (passé à une recherche par catégorie) et celles de S03 (texte corrigé) ont été invalidées et restent à relancer. Commande : `python -m scripts.eval` (seules les exécutions absentes du cache sont faites). Tableau à jour : [results/results_summary.md](results/results_summary.md).
+> **Résultats intermédiaires** : 60 exécutions abouties sur 156 prévues. Le quota gratuit de Gemini (500 requêtes/jour/modèle) a été atteint. Les exécutions du Naive RAG (passé à une recherche par catégorie) et celles de S03 (texte corrigé) ont été invalidées et restent à relancer. Commande : `python -m scripts.eval` (seules les exécutions absentes du cache sont faites). Tableau à jour : [results/results_summary.md](results/results_summary.md).
 
 Modèle : `google_genai / gemini-3.5-flash-lite`, température 0 ; 13 requêtes (10 faisables, 3 infaisables : S05, S06, S10).
 
-| Système | Succès, requêtes faisables | Refus correct, requêtes infaisables | Exactitude ids / prix | Violations / config | Faux refus | Écart à l'optimum | Latence médiane | Appels LLM | Tokens |
-|---|---|---|---|---|---|---|---|---|---|
-| LLM seul | 0 % | 100 % | — (refuse presque toujours) | — | 94 % | — | 1,1 s | 1 | ≈ 520 |
-| Naive RAG | _à relancer_ | _à relancer_ | | | | | | 1 | |
-| AI Agent | 90 % | 100 % | 100 % / 100 % | 0 | 10 % | +250 TND | 30 s | ≈ 9 | ≈ 16 600 |
-| **Agentic RAG** | **95 %** | **100 %** | **100 % / 100 %** | **0** | 5 % | +286 TND | 18 s | ≈ 9 | ≈ 36 000 |
+| Système | Configurations proposées (n) | Succès, requêtes faisables | Refus correct, requêtes infaisables | Exactitude ids / prix | Violations / config | Faux refus | Écart à l'optimum | Latence médiane | Appels LLM | Tokens |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LLM seul | 0 / 22 | 0 % | 100 % | — | — | 94 % | — | 1,1 s | 1 | ≈ 520 |
+| Naive RAG | _à relancer_ | _à relancer_ | _à relancer_ | | | | | | 1 | |
+| AI Agent | 11 / 16 | 90 % | 100 % | 100 % / 100 % | 0 | 10 % | +250 TND | 29 s | ≈ 9 | ≈ 17 300 |
+| **Agentic RAG** | 15 / 22 | **95 %** | **100 %** | **100 % / 100 %** | **0** | 5 % | +286 TND | 18 s | ≈ 9 | ≈ 36 000 |
+
+Les métriques de configuration (exactitude, prix, contraintes, violations, fidélité, écart à l'optimum) ne portent que sur les exécutions qui **proposent** une configuration ; « — » s'il n'y en a aucune. Une exécution de plus de 600 s est une anomalie technique : elle est exclue et sera refaite.
 
 Le succès est mesuré **séparément** sur les deux populations. Un système qui refuse tout obtient 100 % sur les requêtes infaisables et 0 % sur les requêtes faisables (cas du LLM seul) : un score global unique masquerait ce comportement.
 

@@ -52,6 +52,11 @@ MAX_ITER = 5            # itérations max de la boucle de correction
 TOP_K_NAIVE_PAR_CATEGORIE = 3  # Naive RAG : fiches par catégorie (7 recherches -> 21 fiches)
 TOP_K_OUTIL = 5         # produits renvoyés par search_products
 
+# --- Évaluation --------------------------------------------------------------
+# Au-delà de ce seuil, une exécution est une anomalie technique (nouvelles tentatives du
+# fournisseur pendant un quota épuisé, mise en veille…) : comptée comme erreur et exclue.
+LATENCE_MAX_S = 600
+
 # --- Embeddings -------------------------------------------------------------
 EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 

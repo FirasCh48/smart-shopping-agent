@@ -52,13 +52,13 @@
 - `gemini-2.5-flash` n'est plus ouvert aux nouveaux comptes, et `gemini-3.5-flash` était saturé (erreurs 503).
 - La clé est dans `.env`, exclu de Git. Il a été vérifié qu'aucune clé n'apparaît dans l'historique.
 
-### Résultats intermédiaires (61 exécutions sur 156, après invalidation du Naive RAG et de S03)
+### Résultats intermédiaires (60 exécutions sur 156, après invalidation du Naive RAG, de S03 et d'une exécution aberrante)
 
 | Système | Succès, faisables | Refus correct, infaisables | Violations | Faux refus | Appels LLM | Tokens |
 |---|---|---|---|---|---|---|
-| LLM seul | 0 % | 100 % | — | 94 % | 1 | ≈ 520 |
+| LLM seul (0 configuration proposée) | 0 % | 100 % | — | 94 % | 1 | ≈ 520 |
 | Naive RAG | à relancer | à relancer | | | 1 | |
-| AI Agent | 90 % | 100 % | 0 | 10 % | ≈ 9 | ≈ 16 600 |
+| AI Agent | 90 % | 100 % | 0 | 10 % | ≈ 9 | ≈ 17 300 |
 | **Agentic RAG** | **95 %** | **100 %** | **0** | 5 % | ≈ 9 | ≈ 36 000 |
 
 **Constats pour la discussion**
@@ -71,12 +71,12 @@
 
 ## 2. Ce qu'il reste exactement à faire
 
-Déjà fait : les corrections demandées (Naive RAG par catégorie, succès séparé en deux colonnes, texte de S03, note dans `context.md`) et l'invalidation ciblée du cache.
+Déjà fait : les corrections demandées (Naive RAG par catégorie, succès séparé en deux colonnes, texte de S03, note dans `context.md`, seuil de latence de 600 s, métriques limitées aux configurations proposées) et l'invalidation ciblée du cache.
 
 | # | Tâche | Qui | Durée |
 |---|---|---|---|
 | 1 | Attendre la remise à zéro du quota Gemini (vers 9 h, heure locale), **ou** activer la facturation dans Google AI Studio | Binôme | — |
-| 2 | Relancer l'évaluation : `.venv\Scripts\python -m scripts.eval`. Elle ne fait que les **95 exécutions absentes du cache** : Naive RAG (39), S03 (tous systèmes) et les exécutions manquantes, soit ≈ 450 appels | Claude ou binôme | ≈ 20 min |
+| 2 | Relancer l'évaluation : `.venv\Scripts\python -m scripts.eval`. Elle ne fait que les **96 exécutions absentes du cache** : Naive RAG (39), S03 (tous systèmes), `ai_agent_S10_rep2` (latence aberrante) et les exécutions manquantes, soit ≈ 460 appels | Claude ou binôme | ≈ 20 min |
 | 3 | Si le journal affiche encore des erreurs de quota (le total est proche de la limite de 500/jour), relancer **la même commande** le lendemain | Claude ou binôme | — |
 | 4 | Remplacer le tableau « Résultats intermédiaires » du `README.md` par les chiffres de `results/results_summary.md` | Claude | 5 min |
 | 5 | Tester une requête en mode **Direct** dans l'interface Streamlit | Binôme (navigateur) | 2 min |

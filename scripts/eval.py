@@ -25,7 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from src.catalog import get_produit  # noqa: E402
-from src.config import DEMO_CACHE_DIR, LLM_MODEL, LLM_PROVIDER, QUERIES_PATH, RESULTS_DIR  # noqa: E402
+from src.config import DEMO_CACHE_DIR, LATENCE_MAX_S, LLM_MODEL, LLM_PROVIDER, QUERIES_PATH, RESULTS_DIR  # noqa: E402
 from src.llm import creer_llm  # noqa: E402
 from src.rules import Besoins, check_rules, total_tnd  # noqa: E402
 from src.schema import SortieSysteme  # noqa: E402
@@ -40,21 +40,26 @@ def mesurer(sortie: SortieSysteme, q: dict) -> dict:
     """Calcule les critères d'une exécution à partir de la sortie commune et de la vérité terrain."""
     faisable = bool(q["solution_existe"])
     ids, sources = sortie.ids, sortie.sources_ids
-    propose = bool(ids) and sortie.configuration_valide_annoncee
-    refuse = not ids and not sortie.configuration_valide_annoncee and not sortie.erreur
+    erreur = sortie.erreur or ""
+    if not erreur and sortie.latence_s > LATENCE_MAX_S:
+        erreur = f"anomalie technique : latence {sortie.latence_s:.0f} s > {LATENCE_MAX_S} s"
+    # « Propose » = renvoie des ids ET les annonce comme une configuration valide.
+    # Les métriques sur configuration ne portent QUE sur ces exécutions.
+    propose = bool(ids) and sortie.configuration_valide_annoncee and not erreur
+    refuse = not ids and not sortie.configuration_valide_annoncee and not erreur
     existants = [i for i in ids if get_produit(i)]
     m = {
         "requete": q["id"], "faisable": faisable, "systeme": sortie.systeme,
-        "erreur": sortie.erreur or "", "propose": propose, "refuse": refuse,
+        "erreur": erreur, "propose": propose, "refuse": refuse,
         "ids": " ".join(ids), "total_annonce_tnd": sortie.total_annonce_tnd,
         # Exactitude : ids existants et total annoncé = somme des prix catalogue
-        "ids_existants_pct": 100 * len(existants) / len(ids) if ids else None,
+        "ids_existants_pct": 100 * len(existants) / len(ids) if propose else None,
         "prix_exact": (len(existants) == len(ids) and sortie.total_annonce_tnd is not None
-                       and abs(sortie.total_annonce_tnd - total_tnd(ids)) < 0.5) if ids else None,
+                       and abs(sortie.total_annonce_tnd - total_tnd(ids)) < 0.5) if propose else None,
         "total_reel_tnd": total_tnd(ids) if ids else None,
         "latence_s": sortie.latence_s, "nb_appels_llm": sortie.nb_appels_llm, "tokens": sortie.tokens,
     }
-    if ids:
+    if propose:
         v = check_rules(ids, Besoins.depuis_requete(q))
         codes = [x.code for x in v]
         m["violations"] = len([c for c in codes if c not in CODES_BESOINS])   # compatibilité (R1-R6, structure)
@@ -65,11 +70,11 @@ def mesurer(sortie: SortieSysteme, q: dict) -> dict:
         # Fidélité : chaque pièce proposée est rattachée à une fiche citée ET vérifiable
         m["fidelite_pct"] = 100 * len([i for i in ids if i in sources and get_produit(i)]) / len(ids)
     else:
-        m.update(violations=None, violations_besoins=None, codes_violations="", contraintes_ok=None,
-                 config_valide_reelle=False,
-                 fidelite_pct=(100 * len([s for s in sources if get_produit(s)]) / len(sources)) if sources else None)
-    # Succès : configuration réellement valide si faisable, refus honnête sinon
-    m["succes"] = (m["config_valide_reelle"] if faisable else refuse) and not sortie.erreur
+        m.update(violations=None, violations_besoins=None, contraintes_ok=None, config_valide_reelle=False,
+                 fidelite_pct=None,
+                 codes_violations=" ".join(v.code for v in check_rules(ids, Besoins.depuis_requete(q))) if ids else "")
+    # Succès : configuration proposée et réellement valide si faisable, refus honnête sinon
+    m["succes"] = (m["config_valide_reelle"] if faisable else refuse) and not erreur
     m["succes_faisable"] = m["succes"] if faisable else None   # config réellement valide (requêtes faisables)
     m["refus_honnete"] = refuse if not faisable else None      # refus correct (requêtes infaisables)
     m["faux_refus"] = refuse if faisable else None
@@ -86,7 +91,7 @@ def executer_ou_relire(systeme: str, q: dict, rep: int, llm, forcer: bool) -> So
     if llm is None:
         return None
     sortie = executer(systeme, q["query"], llm, sauver_trace=False)
-    if sortie.erreur:  # erreur technique (503, quota…) : non mise en cache, sera retentée
+    if sortie.erreur or sortie.latence_s > LATENCE_MAX_S:  # anomalie technique : non mise en cache, sera retentée
         return sortie
     chemin.write_text(json.dumps(sortie.model_dump(), ensure_ascii=False, indent=2), encoding="utf-8")
     return sortie
@@ -116,12 +121,13 @@ def synthese(df: pd.DataFrame) -> pd.DataFrame:
         lignes.append({
             "Système": LIBELLES[s],
             "Exécutions": len(d),
+            "Configurations proposées (n)": int(d.propose.sum()),
             # Succès séparé : les deux populations de requêtes ne mesurent pas la même chose.
             "Succès requêtes faisables (%)": moy_et(lambda g: pct(g.succes_faisable)),
             "Refus correct requêtes infaisables (%)": moy_et(lambda g: pct(g.refus_honnete)),
             "Exactitude ids (%)": moy_et(lambda g: g.ids_existants_pct.dropna().mean() if g.ids_existants_pct.notna().any() else None),
             "Prix exacts (%)": moy_et(lambda g: pct(g.prix_exact)),
-            "Respect contraintes (%)": moy_et(lambda g: pct(g[g.faisable].contraintes_ok)),
+            "Respect contraintes (%)": moy_et(lambda g: pct(g.contraintes_ok)),
             "Violations / config": moy_et(lambda g: g.violations.dropna().mean() if g.violations.notna().any() else None),
             "Fidélité sources (%)": moy_et(lambda g: g.fidelite_pct.dropna().mean() if g.fidelite_pct.notna().any() else None),
             "Faux refus (%)": moy_et(lambda g: pct(g.faux_refus)),
