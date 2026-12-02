@@ -1,0 +1,10 @@
+.venv/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Index FAISS et cache LLM : régénérables
+index_faiss/
+llm_cache/
+traces/
