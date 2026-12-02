@@ -134,7 +134,7 @@ def synthese(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(lignes)
 
 
-def graphiques(df: pd.DataFrame):
+def graphiques(df: pd.DataFrame, suffixe: str = ""):
     df = df[df.erreur == ""]
     agg = df.groupby("systeme").agg(succes=("succes", "mean"), latence=("latence_s", "median"),
                                     appels=("nb_appels_llm", "mean"), tokens=("tokens", "mean"))
@@ -151,7 +151,7 @@ def graphiques(df: pd.DataFrame):
             ax.text(i, v, f"{v:.0f}" if v >= 10 else f"{v:.1f}", ha="center", va="bottom", fontsize=8)
     fig.suptitle("Smart Shopping Agent — valeur ajoutée et coût (catalogue fictif)")
     fig.tight_layout()
-    fig.savefig(RESULTS_DIR / "comparaison.png", dpi=120)
+    fig.savefig(RESULTS_DIR / f"comparaison{suffixe}.png", dpi=120)
 
     piv = df.pivot_table(index="requete", columns="systeme", values="succes", aggfunc="mean")
     piv = piv[[s for s in SYSTEMES if s in piv.columns]]
@@ -163,7 +163,7 @@ def graphiques(df: pd.DataFrame):
         ax.text(j, i, f"{v:.0%}", ha="center", va="center", fontsize=8)
     ax.set_title("Taux de succès par requête")
     fig.tight_layout()
-    fig.savefig(RESULTS_DIR / "succes_par_requete.png", dpi=120)
+    fig.savefig(RESULTS_DIR / f"succes_par_requete{suffixe}.png", dpi=120)
 
 
 def exporter_demo(df_runs: list[tuple[str, str, int, SortieSysteme]], requetes: dict):
@@ -220,7 +220,7 @@ def main():
           "Valeurs : moyenne ± écart-type entre répétitions.\n\n"
           + tab.to_markdown(index=False) + "\n")
     (RESULTS_DIR / f"results_summary{suffixe}.md").write_text(md, encoding="utf-8")
-    graphiques(df)
+    graphiques(df, suffixe)
     exporter_demo(runs, requetes)
     print("\n" + md)
 
