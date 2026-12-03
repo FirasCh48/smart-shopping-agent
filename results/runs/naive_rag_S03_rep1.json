@@ -1,0 +1,58 @@
+{
+  "ids": [
+    "CPU-004",
+    "MB-004",
+    "RAM-005",
+    "GPU-007",
+    "SSD-002",
+    "PSU-006",
+    "CASE-005"
+  ],
+  "total_annonce_tnd": 5420.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration valide respectant le budget de 6000 TND, avec niveau 4K, 32 Go de RAM, 1 To de stockage et toutes les contraintes de compatibilité.",
+  "sources_ids": [
+    "CPU-004",
+    "MB-004",
+    "RAM-005",
+    "GPU-007",
+    "SSD-002",
+    "PSU-006",
+    "CASE-005"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2819,
+  "latence_s": 60.046,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-004",
+        "CPU-007",
+        "MB-007",
+        "MB-004",
+        "MB-001",
+        "RAM-005",
+        "RAM-007",
+        "RAM-002",
+        "GPU-007",
+        "GPU-003",
+        "GPU-008",
+        "SSD-004",
+        "SSD-006",
+        "SSD-002",
+        "PSU-003",
+        "PSU-002",
+        "PSU-006",
+        "CASE-001",
+        "CASE-006",
+        "CASE-005"
+      ]
+    }
+  ],
+  "erreur": null
+}

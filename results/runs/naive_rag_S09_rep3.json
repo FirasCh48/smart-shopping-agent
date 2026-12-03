@@ -1,0 +1,42 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration valide ne respecte la contrainte de stockage de 2 To minimum (les SSD disponibles font 1 To ou 4 To).",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2611,
+  "latence_s": 55.977,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-006",
+        "CPU-004",
+        "MB-002",
+        "MB-003",
+        "MB-005",
+        "RAM-002",
+        "RAM-007",
+        "RAM-001",
+        "GPU-003",
+        "GPU-008",
+        "GPU-007",
+        "SSD-002",
+        "SSD-005",
+        "SSD-004",
+        "PSU-003",
+        "PSU-006",
+        "PSU-002",
+        "CASE-001",
+        "CASE-006",
+        "CASE-002"
+      ]
+    }
+  ],
+  "erreur": null
+}

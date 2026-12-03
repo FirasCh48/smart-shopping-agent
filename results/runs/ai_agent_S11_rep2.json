@@ -1,0 +1,370 @@
+{
+  "ids": [
+    "CPU-003",
+    "MB-003",
+    "RAM-002",
+    "GPU-003",
+    "SSD-001",
+    "PSU-002",
+    "CASE-002"
+  ],
+  "total_annonce_tnd": 3050.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration validée avec CPU 8 cœurs (CPU-003), GPU 1440p (GPU-003), 32 Go de RAM, et respectant le budget de 3200 TND (total : 3050 TND).",
+  "sources_ids": [
+    "CPU-003",
+    "MB-003",
+    "RAM-002",
+    "GPU-003",
+    "SSD-001",
+    "PSU-002",
+    "CASE-002"
+  ],
+  "systeme": "ai_agent",
+  "nb_appels_llm": 10,
+  "tokens": 14628,
+  "latence_s": 44.188,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 3200.0,
+        "niveau_min": "1440p",
+        "compact": false,
+        "ram_min_go": 32,
+        "stockage_min_go": 500,
+        "coeurs_min": 8
+      },
+      "plan": [
+        "processeur 8 coeurs",
+        "carte graphique 1440p",
+        "memoire ram 32 go",
+        "boitier pc",
+        "alimentation pc",
+        "carte mere",
+        "ssd nvme"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-002",
+              "MB-002",
+              "RAM-002",
+              "GPU-002",
+              "SSD-001",
+              "PSU-002",
+              "CASE-001"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-002",
+          "MB-002",
+          "RAM-002",
+          "GPU-002",
+          "SSD-001",
+          "PSU-002",
+          "CASE-001"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R3_FORMAT\", \"message\": \"Le boîtier CASE-001 n'accepte pas le format ATX de MB-002 (acceptés : ['ITX']).\", \"ids\": [\"MB-002\", \"CASE-001\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 2,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-002",
+              "SSD-001",
+              "PSU-002",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-002",
+          "MB-003",
+          "RAM-002",
+          "GPU-002",
+          "SSD-001",
+          "PSU-002",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 3,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-002",
+              "SSD-001",
+              "PSU-002",
+              "CASE-002"
+            ],
+            "budget": 3200
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-002",
+          "MB-003",
+          "RAM-002",
+          "GPU-002",
+          "SSD-001",
+          "PSU-002",
+          "CASE-002"
+        ],
+        "budget": 3200
+      },
+      "resultat": "{\"total_tnd\": 2400, \"detail\": {\"CPU-002\": 460, \"MB-003\": 430, \"RAM-002\": 220, \"GPU-002\": 820, \"SSD-001\": 100, \"PSU-002\": 180, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 3200.0, \"ecart_tnd\": 800.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 4,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "ids": [
+              "CPU-002",
+              "MB-003",
+              "RAM-002",
+              "GPU-002",
+              "SSD-001",
+              "PSU-002",
+              "CASE-002"
+            ],
+            "justification": "Configuration complète et compatible pour le 1440p et le streaming (CPU 8 cœurs, 32 Go de RAM, GPU adapté, respectant toutes les règles de compatibilité et le budget de 3200 TND)."
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [
+        "CPU-002",
+        "MB-003",
+        "RAM-002",
+        "GPU-002",
+        "SSD-001",
+        "PSU-002",
+        "CASE-002"
+      ],
+      "violations": [
+        {
+          "code": "B_NIVEAU",
+          "message": "GPU GPU-002 de niveau 1080p < 1440p demandé.",
+          "ids": [
+            "GPU-002"
+          ]
+        },
+        {
+          "code": "B_COEURS",
+          "message": "CPU CPU-002 : 6 cœurs < 8 demandés.",
+          "ids": [
+            "CPU-002"
+          ]
+        }
+      ],
+      "statut": "en_cours"
+    },
+    {
+      "etape": "agent",
+      "pas": 5,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-004",
+              "MB-003",
+              "RAM-002",
+              "GPU-003",
+              "SSD-001",
+              "PSU-002",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-004",
+          "MB-003",
+          "RAM-002",
+          "GPU-003",
+          "SSD-001",
+          "PSU-002",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R1_SOCKET\", \"message\": \"Socket incompatible : CPU-004 (S5) ≠ MB-003 (S4).\", \"ids\": [\"CPU-004\", \"MB-003\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 6,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-003",
+              "MB-003",
+              "RAM-002",
+              "GPU-003",
+              "SSD-001",
+              "PSU-002",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-003",
+          "MB-003",
+          "RAM-002",
+          "GPU-003",
+          "SSD-001",
+          "PSU-002",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 7,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-003",
+              "MB-003",
+              "RAM-002",
+              "GPU-003",
+              "SSD-001",
+              "PSU-002",
+              "CASE-002"
+            ],
+            "budget": 3200
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-003",
+          "MB-003",
+          "RAM-002",
+          "GPU-003",
+          "SSD-001",
+          "PSU-002",
+          "CASE-002"
+        ],
+        "budget": 3200
+      },
+      "resultat": "{\"total_tnd\": 3050, \"detail\": {\"CPU-003\": 680, \"MB-003\": 430, \"RAM-002\": 220, \"GPU-003\": 1250, \"SSD-001\": 100, \"PSU-002\": 180, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 3200.0, \"ecart_tnd\": 150.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 8,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "ids": [
+              "CPU-003",
+              "MB-003",
+              "RAM-002",
+              "GPU-003",
+              "SSD-001",
+              "PSU-002",
+              "CASE-002"
+            ],
+            "justification": "Configuration validée avec CPU 8 cœurs (CPU-003), GPU 1440p (GPU-003), 32 Go de RAM, et respectant le budget de 3200 TND (total : 3050 TND)."
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 2,
+      "proposition": [
+        "CPU-003",
+        "MB-003",
+        "RAM-002",
+        "GPU-003",
+        "SSD-001",
+        "PSU-002",
+        "CASE-002"
+      ],
+      "violations": [],
+      "statut": "valide"
+    },
+    {
+      "etape": "repondre",
+      "statut": "valide",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

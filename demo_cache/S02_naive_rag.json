@@ -1,0 +1,59 @@
+{
+  "requete": "PC gaming 1440p, budget 3500 TND, boitier compact, 16 Go RAM et 1 To",
+  "ids": [
+    "CPU-004",
+    "MB-004",
+    "RAM-005",
+    "GPU-003",
+    "SSD-002",
+    "PSU-003",
+    "CASE-005"
+  ],
+  "total_annonce_tnd": 3050.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration valide 1440p dans un boîtier compact respectant toutes les contraintes de compatibilité et le budget de 3500 TND.",
+  "sources_ids": [
+    "CPU-004",
+    "MB-004",
+    "RAM-005",
+    "GPU-003",
+    "SSD-002",
+    "PSU-003",
+    "CASE-005"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2795,
+  "latence_s": 10.712,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-004",
+        "CPU-007",
+        "MB-007",
+        "MB-004",
+        "MB-001",
+        "RAM-002",
+        "RAM-005",
+        "RAM-007",
+        "GPU-003",
+        "GPU-008",
+        "GPU-007",
+        "SSD-004",
+        "SSD-002",
+        "SSD-001",
+        "PSU-003",
+        "PSU-002",
+        "PSU-006",
+        "CASE-001",
+        "CASE-006",
+        "CASE-005"
+      ]
+    }
+  ],
+  "erreur": null
+}

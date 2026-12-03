@@ -1,0 +1,58 @@
+{
+  "ids": [
+    "CPU-005",
+    "MB-004",
+    "RAM-005",
+    "GPU-003",
+    "SSD-002",
+    "PSU-003",
+    "CASE-005"
+  ],
+  "total_annonce_tnd": 3150.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration valide respectant le processeur 8 cœurs (CPU-005), la m moire 32 Go DDR5 (RAM-005), le niveau 1440p (GPU-003 avec longueur 260 mm compatible avec le boîtier CASE-005 max 300 mm), l'alimentation suffisante (PSU-003 de 650W pour TDP 105+220+75 = 400W * 1.25 = 500W requis), tous en stock, dans le budget de 3200 TND.",
+  "sources_ids": [
+    "CPU-005",
+    "MB-004",
+    "RAM-005",
+    "GPU-003",
+    "SSD-002",
+    "PSU-003",
+    "CASE-005"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2924,
+  "latence_s": 6.974,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-006",
+        "CPU-005",
+        "MB-007",
+        "MB-004",
+        "MB-001",
+        "RAM-002",
+        "RAM-007",
+        "RAM-005",
+        "GPU-008",
+        "GPU-003",
+        "GPU-007",
+        "SSD-002",
+        "SSD-004",
+        "SSD-001",
+        "PSU-003",
+        "PSU-002",
+        "PSU-006",
+        "CASE-001",
+        "CASE-006",
+        "CASE-005"
+      ]
+    }
+  ],
+  "erreur": null
+}

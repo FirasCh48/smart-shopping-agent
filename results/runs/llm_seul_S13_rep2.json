@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Budget insuffisant pour une configuration 4K très haut de gamme respectant toutes les contraintes de compatibilité.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 512,
+  "latence_s": 3.262,
+  "trace": [],
+  "erreur": null
+}

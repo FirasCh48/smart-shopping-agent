@@ -1,0 +1,589 @@
+{
+  "ids": [
+    "CPU-001",
+    "MB-003",
+    "RAM-001",
+    "GPU-006",
+    "SSD-001",
+    "PSU-005",
+    "CASE-004"
+  ],
+  "total_annonce_tnd": 3880.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration PC gaming 4K ultra valide intégrant le GPU 4K (GPU-006), respectant toutes les règles de compatibilité et de stock, pour un total de 3880 TND (dans le budget de 4000 TND).",
+  "sources_ids": [
+    "CPU-001",
+    "MB-003",
+    "RAM-001",
+    "GPU-006",
+    "SSD-001",
+    "PSU-005",
+    "CASE-004"
+  ],
+  "systeme": "ai_agent",
+  "nb_appels_llm": 16,
+  "tokens": 31543,
+  "latence_s": 76.569,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 4000.0,
+        "niveau_min": "4K",
+        "compact": false,
+        "ram_min_go": 16,
+        "stockage_min_go": 500,
+        "coeurs_min": null
+      },
+      "plan": [
+        "processeur",
+        "carte graphique",
+        "carte mere",
+        "memoire ram",
+        "ssd",
+        "boitier",
+        "alimentation"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-005",
+              "MB-005",
+              "RAM-005",
+              "GPU-005",
+              "SSD-005",
+              "PSU-005",
+              "CASE-005"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-005",
+          "MB-005",
+          "RAM-005",
+          "GPU-005",
+          "SSD-005",
+          "PSU-005",
+          "CASE-005"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R3_FORMAT\", \"message\": \"Le boîtier CASE-005 n'accepte pas le format ATX de MB-005 (acceptés : ['mATX', 'ITX']).\", \"ids\": [\"MB-005\", \"CASE-005\"]}, {\"code\": \"R6_STOCK\", \"message\": \"SSD-005 est en rupture de stock.\", \"ids\": [\"SSD-005\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 2,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-005",
+              "MB-003",
+              "RAM-005",
+              "GPU-005",
+              "SSD-003",
+              "PSU-005",
+              "CASE-003"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-005",
+          "MB-003",
+          "RAM-005",
+          "GPU-005",
+          "SSD-003",
+          "PSU-005",
+          "CASE-003"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R1_SOCKET\", \"message\": \"Socket incompatible : CPU-005 (S5) ≠ MB-003 (S4).\", \"ids\": [\"CPU-005\", \"MB-003\"]}, {\"code\": \"R2_TYPE_RAM\", \"message\": \"Type de RAM incompatible : RAM-005 (DDR5) ≠ MB-003 (DDR4).\", \"ids\": [\"RAM-005\", \"MB-003\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 3,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-004",
+              "MB-004",
+              "RAM-005",
+              "GPU-005",
+              "SSD-003",
+              "PSU-005",
+              "CASE-004"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-004",
+          "MB-004",
+          "RAM-005",
+          "GPU-005",
+          "SSD-003",
+          "PSU-005",
+          "CASE-004"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 4,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-004",
+              "MB-004",
+              "RAM-005",
+              "GPU-005",
+              "SSD-003",
+              "PSU-005",
+              "CASE-004"
+            ],
+            "budget": 4000
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-004",
+          "MB-004",
+          "RAM-005",
+          "GPU-005",
+          "SSD-003",
+          "PSU-005",
+          "CASE-004"
+        ],
+        "budget": 4000
+      },
+      "resultat": "{\"total_tnd\": 3840, \"detail\": {\"CPU-004\": 620, \"MB-004\": 420, \"RAM-005\": 260, \"GPU-005\": 1550, \"SSD-003\": 290, \"PSU-005\": 370, \"CASE-004\": 330}, \"ids_inconnus\": [], \"budget_tnd\": 4000.0, \"ecart_tnd\": 160.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 5,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "justification": "Configuration 4K ultra haut de gamme respectant toutes les contraintes de compatibilité et de stock, pour un total de 3840 TND (sous le budget de 4000 TND).",
+            "ids": [
+              "CPU-004",
+              "MB-004",
+              "RAM-005",
+              "GPU-005",
+              "SSD-003",
+              "PSU-005",
+              "CASE-004"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [
+        "CPU-004",
+        "MB-004",
+        "RAM-005",
+        "GPU-005",
+        "SSD-003",
+        "PSU-005",
+        "CASE-004"
+      ],
+      "violations": [
+        {
+          "code": "B_NIVEAU",
+          "message": "GPU GPU-005 de niveau 1440p < 4K demandé.",
+          "ids": [
+            "GPU-005"
+          ]
+        }
+      ],
+      "statut": "en_cours"
+    },
+    {
+      "etape": "agent",
+      "pas": 6,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-004",
+              "MB-004",
+              "RAM-005",
+              "GPU-006",
+              "SSD-003",
+              "PSU-006",
+              "CASE-004"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-004",
+          "MB-004",
+          "RAM-005",
+          "GPU-006",
+          "SSD-003",
+          "PSU-006",
+          "CASE-004"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 7,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-004",
+              "MB-004",
+              "RAM-005",
+              "GPU-006",
+              "SSD-003",
+              "PSU-006",
+              "CASE-004"
+            ],
+            "budget": 4000
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-004",
+          "MB-004",
+          "RAM-005",
+          "GPU-006",
+          "SSD-003",
+          "PSU-006",
+          "CASE-004"
+        ],
+        "budget": 4000
+      },
+      "resultat": "{\"total_tnd\": 4640, \"detail\": {\"CPU-004\": 620, \"MB-004\": 420, \"RAM-005\": 260, \"GPU-006\": 2200, \"SSD-003\": 290, \"PSU-006\": 520, \"CASE-004\": 330}, \"ids_inconnus\": [], \"budget_tnd\": 4000.0, \"ecart_tnd\": -640.0, \"dans_le_budget\": false}"
+    },
+    {
+      "etape": "agent",
+      "pas": 8,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-001",
+              "GPU-006",
+              "SSD-001",
+              "PSU-006",
+              "CASE-001"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-001",
+          "GPU-006",
+          "SSD-001",
+          "PSU-006",
+          "CASE-001"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R3_FORMAT\", \"message\": \"Le boîtier CASE-001 n'accepte pas le format mATX de MB-001 (acceptés : ['ITX']).\", \"ids\": [\"MB-001\", \"CASE-001\"]}, {\"code\": \"R4_LONGUEUR_GPU\", \"message\": \"GPU GPU-006 trop long (310 mm) pour CASE-001 (max 240 mm).\", \"ids\": [\"GPU-006\", \"CASE-001\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 9,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-002",
+              "RAM-001",
+              "GPU-006",
+              "SSD-001",
+              "PSU-006",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-002",
+          "RAM-001",
+          "GPU-006",
+          "SSD-001",
+          "PSU-006",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R3_FORMAT\", \"message\": \"Le boîtier CASE-002 n'accepte pas le format ATX de MB-002 (acceptés : ['mATX', 'ITX']).\", \"ids\": [\"MB-002\", \"CASE-002\"]}, {\"code\": \"R4_LONGUEUR_GPU\", \"message\": \"GPU GPU-006 trop long (310 mm) pour CASE-002 (max 280 mm).\", \"ids\": [\"GPU-006\", \"CASE-002\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 10,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-003",
+              "RAM-001",
+              "GPU-006",
+              "SSD-001",
+              "PSU-006",
+              "CASE-004"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-003",
+          "RAM-001",
+          "GPU-006",
+          "SSD-001",
+          "PSU-006",
+          "CASE-004"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 11,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-003",
+              "RAM-001",
+              "GPU-006",
+              "SSD-001",
+              "PSU-006",
+              "CASE-004"
+            ],
+            "budget": 4000
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-003",
+          "RAM-001",
+          "GPU-006",
+          "SSD-001",
+          "PSU-006",
+          "CASE-004"
+        ],
+        "budget": 4000
+      },
+      "resultat": "{\"total_tnd\": 4030, \"detail\": {\"CPU-001\": 330, \"MB-003\": 430, \"RAM-001\": 120, \"GPU-006\": 2200, \"SSD-001\": 100, \"PSU-006\": 520, \"CASE-004\": 330}, \"ids_inconnus\": [], \"budget_tnd\": 4000.0, \"ecart_tnd\": -30.0, \"dans_le_budget\": false}"
+    },
+    {
+      "etape": "agent",
+      "pas": 12,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-003",
+              "RAM-001",
+              "GPU-006",
+              "SSD-001",
+              "PSU-005",
+              "CASE-004"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-003",
+          "RAM-001",
+          "GPU-006",
+          "SSD-001",
+          "PSU-005",
+          "CASE-004"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 13,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "budget": 4000,
+            "configuration": [
+              "CPU-001",
+              "MB-003",
+              "RAM-001",
+              "GPU-006",
+              "SSD-001",
+              "PSU-005",
+              "CASE-004"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "budget": 4000,
+        "configuration": [
+          "CPU-001",
+          "MB-003",
+          "RAM-001",
+          "GPU-006",
+          "SSD-001",
+          "PSU-005",
+          "CASE-004"
+        ]
+      },
+      "resultat": "{\"total_tnd\": 3880, \"detail\": {\"CPU-001\": 330, \"MB-003\": 430, \"RAM-001\": 120, \"GPU-006\": 2200, \"SSD-001\": 100, \"PSU-005\": 370, \"CASE-004\": 330}, \"ids_inconnus\": [], \"budget_tnd\": 4000.0, \"ecart_tnd\": 120.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 14,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "ids": [
+              "CPU-001",
+              "MB-003",
+              "RAM-001",
+              "GPU-006",
+              "SSD-001",
+              "PSU-005",
+              "CASE-004"
+            ],
+            "justification": "Configuration PC gaming 4K ultra valide intégrant le GPU 4K (GPU-006), respectant toutes les règles de compatibilité et de stock, pour un total de 3880 TND (dans le budget de 4000 TND)."
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 2,
+      "proposition": [
+        "CPU-001",
+        "MB-003",
+        "RAM-001",
+        "GPU-006",
+        "SSD-001",
+        "PSU-005",
+        "CASE-004"
+      ],
+      "violations": [],
+      "statut": "valide"
+    },
+    {
+      "etape": "repondre",
+      "statut": "valide",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

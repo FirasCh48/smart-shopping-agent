@@ -1,0 +1,58 @@
+{
+  "ids": [
+    "CPU-004",
+    "MB-004",
+    "RAM-004",
+    "GPU-009",
+    "SSD-002",
+    "PSU-006",
+    "CASE-004"
+  ],
+  "total_annonce_tnd": 3960.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration 4K ultra haut de gamme respectant le budget de 4000 TND, avec un GPU 4K compact et une alimentation de 1000 W suffisante.",
+  "sources_ids": [
+    "CPU-004",
+    "MB-004",
+    "RAM-004",
+    "GPU-009",
+    "SSD-002",
+    "PSU-006",
+    "CASE-004"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2769,
+  "latence_s": 1.995,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-004",
+        "CPU-007",
+        "MB-004",
+        "MB-007",
+        "MB-001",
+        "RAM-004",
+        "RAM-005",
+        "RAM-002",
+        "GPU-007",
+        "GPU-009",
+        "GPU-003",
+        "SSD-004",
+        "SSD-002",
+        "SSD-001",
+        "PSU-002",
+        "PSU-003",
+        "PSU-006",
+        "CASE-001",
+        "CASE-006",
+        "CASE-004"
+      ]
+    }
+  ],
+  "erreur": null
+}

@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue SimuPC n'a été fourni pour composer la configuration demandée.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 501,
+  "latence_s": 0.905,
+  "trace": [],
+  "erreur": null
+}

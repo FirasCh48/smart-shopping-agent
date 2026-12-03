@@ -1,0 +1,42 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration valide ne respecte toutes les contraintes de compatibilité et de stock avec le budget demandé.",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2569,
+  "latence_s": 1.093,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-006",
+        "CPU-001",
+        "CPU-007",
+        "MB-006",
+        "MB-003",
+        "MB-005",
+        "RAM-002",
+        "RAM-007",
+        "RAM-005",
+        "GPU-008",
+        "GPU-003",
+        "GPU-004",
+        "SSD-002",
+        "SSD-005",
+        "SSD-003",
+        "PSU-003",
+        "PSU-006",
+        "PSU-002",
+        "CASE-001",
+        "CASE-006",
+        "CASE-005"
+      ]
+    }
+  ],
+  "erreur": null
+}

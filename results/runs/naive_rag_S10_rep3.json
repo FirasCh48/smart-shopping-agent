@@ -1,0 +1,44 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Budget insuffisant pour une configuration 4K compacte : le GPU 4K compact (GPU-009) coûte 2500 TND à lui seul, dépassant le budget total de 2000 TND.",
+  "sources_ids": [
+    "GPU-009"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2646,
+  "latence_s": 4.674,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-004",
+        "CPU-007",
+        "MB-003",
+        "MB-006",
+        "MB-001",
+        "RAM-002",
+        "RAM-005",
+        "RAM-007",
+        "GPU-009",
+        "GPU-003",
+        "GPU-007",
+        "SSD-004",
+        "SSD-006",
+        "SSD-003",
+        "PSU-003",
+        "PSU-006",
+        "PSU-002",
+        "CASE-006",
+        "CASE-001",
+        "CASE-005"
+      ]
+    }
+  ],
+  "erreur": null
+}

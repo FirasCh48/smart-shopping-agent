@@ -1,0 +1,21 @@
+{
+  "ids": [
+    "CPU-001",
+    "MB-001",
+    "RAM-001",
+    "GPU-001",
+    "SSD-001",
+    "PSU-001",
+    "CASE-001"
+  ],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue de pièces n'a été fourni pour composer la configuration et vérifier les contraintes de stock et de compatibilité.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 587,
+  "latence_s": 17.086,
+  "trace": [],
+  "erreur": null
+}

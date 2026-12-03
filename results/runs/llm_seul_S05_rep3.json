@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Budget insuffisant pour une configuration 1440p (le budget de 500 TND ne permet pas d'acheter une carte graphique et les autres composants nécessaires).",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 519,
+  "latence_s": 4.465,
+  "trace": [],
+  "erreur": null
+}

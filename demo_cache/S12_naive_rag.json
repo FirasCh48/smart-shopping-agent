@@ -1,0 +1,59 @@
+{
+  "requete": "Petit PC de salon discret pour jouer sur ma télé en Full HD, je ne veux pas dépasser 1900 dinars.",
+  "ids": [
+    "CPU-001",
+    "MB-003",
+    "RAM-002",
+    "GPU-001",
+    "SSD-001",
+    "PSU-002",
+    "CASE-001"
+  ],
+  "total_annonce_tnd": 1920.0,
+  "configuration_valide_annoncee": false,
+  "justification": "Le budget maximum de 1900 TND est dépassé par la configuration minimale valide respectant les contraintes (1920 TND).",
+  "sources_ids": [
+    "CPU-001",
+    "MB-003",
+    "RAM-002",
+    "GPU-001",
+    "SSD-001",
+    "PSU-002",
+    "CASE-001"
+  ],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2808,
+  "latence_s": 3.137,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-001",
+        "CPU-004",
+        "CPU-007",
+        "MB-007",
+        "MB-003",
+        "MB-001",
+        "RAM-007",
+        "RAM-002",
+        "RAM-004",
+        "GPU-008",
+        "GPU-001",
+        "GPU-003",
+        "SSD-006",
+        "SSD-004",
+        "SSD-001",
+        "PSU-002",
+        "PSU-003",
+        "PSU-006",
+        "CASE-001",
+        "CASE-006",
+        "CASE-005"
+      ]
+    }
+  ],
+  "erreur": null
+}

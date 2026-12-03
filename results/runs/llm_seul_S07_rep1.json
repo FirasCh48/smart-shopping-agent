@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration valide ne respecte toutes les contraintes de budget et de niveau de performance 4K avec les produits actuellement disponibles dans le catalogue SimuPC.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 513,
+  "latence_s": 3.483,
+  "trace": [],
+  "erreur": null
+}

@@ -1,0 +1,42 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Budget insuffisant (500 TND) pour assembler un PC 1440p valide avec les composants disponibles en stock.",
+  "sources_ids": [],
+  "systeme": "naive_rag",
+  "nb_appels_llm": 1,
+  "tokens": 2596,
+  "latence_s": 3.169,
+  "trace": [
+    {
+      "etape": "retrieval",
+      "k_par_categorie": 3,
+      "k": 21,
+      "ids_recuperes": [
+        "CPU-007",
+        "CPU-006",
+        "CPU-004",
+        "MB-006",
+        "MB-007",
+        "MB-003",
+        "RAM-007",
+        "RAM-005",
+        "RAM-002",
+        "GPU-008",
+        "GPU-003",
+        "GPU-007",
+        "SSD-002",
+        "SSD-005",
+        "SSD-001",
+        "PSU-006",
+        "PSU-003",
+        "PSU-002",
+        "CASE-001",
+        "CASE-006",
+        "CASE-005"
+      ]
+    }
+  ],
+  "erreur": null
+}

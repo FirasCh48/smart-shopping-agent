@@ -1,0 +1,14 @@
+{
+  "requete": "PC gaming 4K, budget 6000 TND, 32 Go RAM et 1 To de stockage",
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue de pièces n'a été fourni dans le contexte pour assembler un PC gaming 4K respectant les contraintes.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 519,
+  "latence_s": 2.478,
+  "trace": [],
+  "erreur": null
+}

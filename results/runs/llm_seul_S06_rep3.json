@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue de pièces n'a été fourni pour composer une configuration respectant le budget et les critères.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 504,
+  "latence_s": 4.34,
+  "trace": [],
+  "erreur": null
+}

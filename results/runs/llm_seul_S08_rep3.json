@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration valide n'a pu être trouvée dans le catalogue SimuPC respectant le budget de 2200 TND avec 32 Go de RAM et les exigences de performance pour le PC 1080p.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 539,
+  "latence_s": 2.234,
+  "trace": [],
+  "erreur": null
+}

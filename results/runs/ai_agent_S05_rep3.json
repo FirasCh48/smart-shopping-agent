@@ -1,0 +1,55 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Le budget de 500 TND est insuffisant pour assembler un PC gamer 1440p. Contrainte bloquante : budget trop faible.",
+  "sources_ids": [],
+  "systeme": "ai_agent",
+  "nb_appels_llm": 3,
+  "tokens": 1892,
+  "latence_s": 11.859,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 500.0,
+        "niveau_min": "1440p",
+        "compact": false,
+        "ram_min_go": 16,
+        "stockage_min_go": 500,
+        "coeurs_min": null
+      },
+      "plan": [
+        "carte graphique 1440p",
+        "processeur gamer"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "ids": [],
+            "justification": "Le budget de 500 TND est insuffisant pour assembler un PC gamer 1440p (qui nécessite à lui seul une carte graphique puissante coûtant bien plus que le budget total). Contrainte bloquante : budget trop faible."
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [],
+      "violations": [],
+      "statut": "refus_agent"
+    },
+    {
+      "etape": "repondre",
+      "statut": "refus_agent",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

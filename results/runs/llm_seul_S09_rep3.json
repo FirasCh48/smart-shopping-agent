@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucun catalogue n'a été fourni dans le contexte pour assembler la configuration demandée.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 506,
+  "latence_s": 1.605,
+  "trace": [],
+  "erreur": null
+}

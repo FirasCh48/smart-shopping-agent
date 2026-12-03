@@ -1,0 +1,581 @@
+{
+  "ids": [
+    "CPU-003",
+    "MB-001",
+    "RAM-001",
+    "GPU-009",
+    "SSD-002",
+    "PSU-004",
+    "CASE-002"
+  ],
+  "total_annonce_tnd": 4250.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration compacte et performante pour jouer en 4K respectant le budget de 4500 TND.",
+  "sources_ids": [
+    "CPU-003",
+    "MB-001",
+    "RAM-001",
+    "GPU-009",
+    "SSD-002",
+    "PSU-004",
+    "CASE-002"
+  ],
+  "systeme": "agentic_rag",
+  "nb_appels_llm": 19,
+  "tokens": 91821,
+  "latence_s": 66.642,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 4500.0,
+        "niveau_min": "4K",
+        "compact": true,
+        "ram_min_go": 16,
+        "stockage_min_go": 500,
+        "coeurs_min": null
+      },
+      "plan": [
+        "PC 4K compact",
+        "carte graphique 4K",
+        "processeur performant",
+        "boitier PC compact"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "query": "carte graphique 4K",
+            "inclure_rupture": false,
+            "categorie": "gpu"
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "query": "carte graphique 4K",
+        "inclure_rupture": false,
+        "categorie": "gpu"
+      },
+      "resultat": "[{\"id\": \"GPU-009\", \"modele\": \"Vision 4K Compact\", \"prix_tnd\": 2500, \"stock\": 2, \"tdp_w\": 300, \"longueur_mm\": 280, \"vram_go\": 16, \"niveau\": \"4K\", \"cat\": \"gpu\", \"score\": 0.693, \"extrait\": \"Carte graphique 4K au format court : la seule capable de jouer en 4K dans un boîtier compact. Limite : demande une alimentation solide.\"}, {\"id\": \"GPU-006\", \"modele\": \"Vision 4K\", \"prix_tnd\": 2200, \"stock\": 4, \"tdp_w\": 320, \"longueur_mm\": 310, \"vram_go\": 16, \"niveau\": \"4K\", \"cat\": \"gpu\", \"score\": 0.692, \"extrait\": \"Carte graphique pour jouer en 4K. Puissante et polyvalente, elle tient dans une tour moyenne. Limite : demande une alimentation conséquente, trop longue pour les petits boîtiers.\"}, {\"id\": \"GPU-007\", \"modele\": \"Vision 4K Ultra\", \"prix_tnd\": 3200, \"stock\": 3, \"tdp_w\": 420, \"longueur_mm\": 350, \"vram_go\": 24, \"niveau\": \"4K\", \"cat\": \"gpu\", \"score\": 0.595, \"extrait\": \"La carte graphique la plus puissante du catalogue : 4K ultra, 24 Go de VRAM, sans compromis. Le choix idéal pour le meilleur PC gaming possible. Limite : très longue, très gourmande en énergie et la plus chère du catalogue.\"}, {\"id\": \"GPU-004\", \"modele\": \"Vision 1440 Long\", \"prix_tnd\": 1100, \"stock\": 5, \"tdp_w\": 235, \"longueur_mm\": 340, \"vram_go\": 12, \"niveau\": \"1440p\", \"cat\": \"gpu\", \"score\": 0.562, \"extrait\": \"Carte graphique 1440p au meilleur prix, performances QHD solides. Limite : carte très longue qui ne rentre pas dans les boîtiers compacts, réservée aux grandes tours.\"}, {\"id\": \"GPU-003\", \"modele\": \"Vision 1440 Comp…"
+    },
+    {
+      "etape": "agent",
+      "pas": 2,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "categorie": "boitier",
+            "query": "boitier compact",
+            "inclure_rupture": false
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "categorie": "boitier",
+        "query": "boitier compact",
+        "inclure_rupture": false
+      },
+      "resultat": "[{\"id\": \"CASE-001\", \"modele\": \"Case Mini\", \"prix_tnd\": 150, \"stock\": 6, \"formats_acceptes\": [\"ITX\"], \"longueur_gpu_max_mm\": 240, \"compact\": true, \"cat\": \"boitier\", \"score\": 0.399, \"extrait\": \"Boîtier mini-ITX très compact pour PC de salon. Limite : cartes mères ITX uniquement et cartes graphiques courtes.\"}, {\"id\": \"CASE-004\", \"modele\": \"Case Large\", \"prix_tnd\": 330, \"stock\": 5, \"formats_acceptes\": [\"ATX\", \"mATX\", \"ITX\"], \"longueur_gpu_max_mm\": 380, \"compact\": false, \"cat\": \"boitier\", \"score\": 0.392, \"extrait\": \"Grande tour pour les configurations les plus imposantes, accepte les cartes graphiques les plus longues. Limite : très encombrante.\"}, {\"id\": \"CASE-002\", \"modele\": \"Case Micro\", \"prix_tnd\": 190, \"stock\": 8, \"formats_acceptes\": [\"mATX\", \"ITX\"], \"longueur_gpu_max_mm\": 280, \"compact\": true, \"cat\": \"boitier\", \"score\": 0.375, \"extrait\": \"Boîtier compact micro-ATX, discret, qui accepte la plupart des cartes graphiques 1440p courtes. Limite : pas de carte mère ATX.\"}, {\"id\": \"CASE-005\", \"modele\": \"Case Micro Plus\", \"prix_tnd\": 230, \"stock\": 4, \"formats_acceptes\": [\"mATX\", \"ITX\"], \"longueur_gpu_max_mm\": 300, \"compact\": true, \"cat\": \"boitier\", \"score\": 0.366, \"extrait\": \"Boîtier compact micro-ATX un peu plus spacieux, pour cartes graphiques de longueur moyenne. Limite : pas de carte mère ATX.\"}, {\"id\": \"CASE-003\", \"modele\": \"Case Mid\", \"prix_tnd\": 240, \"stock\": 9, \"formats_acceptes\": [\"ATX\", \"mATX\", \"ITX\"], \"longueur_gpu_max_mm\": 320, \"compact\": false, \"cat\": \"boitier\", \"score…"
+    },
+    {
+      "etape": "agent",
+      "pas": 3,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "query": "processeur",
+            "categorie": "cpu",
+            "inclure_rupture": false
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "query": "processeur",
+        "categorie": "cpu",
+        "inclure_rupture": false
+      },
+      "resultat": "[{\"id\": \"CPU-003\", \"modele\": \"Core A8\", \"prix_tnd\": 680, \"stock\": 4, \"socket\": \"S4\", \"tdp_w\": 105, \"coeurs\": 8, \"cat\": \"cpu\", \"score\": 0.57, \"extrait\": \"Processeur 8 cœurs haut de gamme de la plateforme S4. Convient au jeu exigeant, au streaming et au montage vidéo. Limite : consommation plus élevée, demande une alimentation plus généreuse.\"}, {\"id\": \"CPU-006\", \"modele\": \"Core B12\", \"prix_tnd\": 1300, \"stock\": 2, \"socket\": \"S5\", \"tdp_w\": 125, \"coeurs\": 12, \"cat\": \"cpu\", \"score\": 0.57, \"extrait\": \"Processeur 12 cœurs, le plus puissant du catalogue. Pensé pour la création de contenu, le streaming professionnel et le jeu 4K sans compromis. Limite : forte consommation, plateforme S5 DDR5 obligatoire.\"}, {\"id\": \"CPU-002\", \"modele\": \"Core A6\", \"prix_tnd\": 460, \"stock\": 8, \"socket\": \"S4\", \"tdp_w\": 65, \"coeurs\": 6, \"cat\": \"cpu\", \"score\": 0.544, \"extrait\": \"Processeur 6 cœurs pour plateforme S4, bon équilibre pour le jeu en 1080p et 1440p. Consommation modérée, compatible avec les petites alimentations. Limite : plateforme DDR4 plus ancienne.\"}, {\"id\": \"CPU-001\", \"modele\": \"Core A4\", \"prix_tnd\": 330, \"stock\": 9, \"socket\": \"S4\", \"tdp_w\": 65, \"coeurs\": 4, \"cat\": \"cpu\", \"score\": 0.534, \"extrait\": \"Processeur 4 cœurs d'entrée de gamme pour plateforme S4. Idéal pour un premier PC gaming 1080p ou une configuration économique où l'essentiel du budget va à la carte graphique. Faible consommation. Limite : peu de marge pour le streaming ou les jeux très gourmands en processeur.\"}, {\"id\": \"CPU-0…"
+    },
+    {
+      "etape": "agent",
+      "pas": 4,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "query": "carte mere S5",
+            "inclure_rupture": false,
+            "categorie": "carte_mere"
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "query": "carte mere S5",
+        "inclure_rupture": false,
+        "categorie": "carte_mere"
+      },
+      "resultat": "[{\"id\": \"MB-005\", \"modele\": \"Board B Pro\", \"prix_tnd\": 560, \"stock\": 4, \"socket\": \"S5\", \"type_ram\": \"DDR5\", \"format\": \"ATX\", \"cat\": \"carte_mere\", \"score\": 0.483, \"extrait\": \"Carte mère ATX pour processeurs S5, mémoire DDR5, très complète. Pour une tour haut de gamme. Limite : format ATX trop grand pour les boîtiers compacts.\"}, {\"id\": \"MB-006\", \"modele\": \"Board B Mini\", \"prix_tnd\": 600, \"stock\": 2, \"socket\": \"S5\", \"type_ram\": \"DDR5\", \"format\": \"ITX\", \"cat\": \"carte_mere\", \"score\": 0.474, \"extrait\": \"Carte mère mini-ITX pour processeurs S5, mémoire DDR5. Pour un PC compact moderne et puissant. Limite : peu d'extensions, choix de boîtier restreint aux modèles ITX.\"}, {\"id\": \"MB-008\", \"modele\": \"Board C Pro\", \"prix_tnd\": 460, \"stock\": 5, \"socket\": \"S6\", \"type_ram\": \"DDR5\", \"format\": \"ATX\", \"cat\": \"carte_mere\", \"score\": 0.471, \"extrait\": \"Carte mère ATX pour processeurs S6, mémoire DDR5. Seule carte de la plateforme S6. Limite : format ATX, incompatible avec les boîtiers compacts.\"}, {\"id\": \"MB-004\", \"modele\": \"Board B Micro\", \"prix_tnd\": 420, \"stock\": 8, \"socket\": \"S5\", \"type_ram\": \"DDR5\", \"format\": \"mATX\", \"cat\": \"carte_mere\", \"score\": 0.471, \"extrait\": \"Carte mère micro-ATX pour processeurs S5, mémoire DDR5. Format polyvalent qui entre dans les boîtiers compacts comme dans les tours. Choix moderne pour un PC gaming. Limite : DDR5 uniquement.\"}, {\"id\": \"MB-001\", \"modele\": \"Board A Micro\", \"prix_tnd\": 300, \"stock\": 8, \"socket\": \"S4\", \"type_ram\": \"DDR4\", \"format\": \"mATX\", \"cat\": \"…"
+    },
+    {
+      "etape": "agent",
+      "pas": 5,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "categorie": "ram",
+            "query": "DDR5",
+            "inclure_rupture": false
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "categorie": "ram",
+        "query": "DDR5",
+        "inclure_rupture": false
+      },
+      "resultat": "[{\"id\": \"RAM-005\", \"modele\": \"Memory 32 D5\", \"prix_tnd\": 260, \"stock\": 8, \"type_ram\": \"DDR5\", \"capacite_go\": 32, \"cat\": \"ram\", \"score\": 0.581, \"extrait\": \"Kit mémoire 32 Go DDR5 pour le gaming et le streaming. Confortable en multitâche. Limite : réservé aux cartes mères DDR5.\"}, {\"id\": \"RAM-004\", \"modele\": \"Memory 16 D5\", \"prix_tnd\": 170, \"stock\": 9, \"type_ram\": \"DDR5\", \"capacite_go\": 16, \"cat\": \"ram\", \"score\": 0.58, \"extrait\": \"Kit mémoire 16 Go DDR5, suffisant pour la plupart des jeux. Pour cartes mères DDR5. Limite : juste pour le streaming ou le montage.\"}, {\"id\": \"RAM-006\", \"modele\": \"Memory 64 D5\", \"prix_tnd\": 510, \"stock\": 4, \"type_ram\": \"DDR5\", \"capacite_go\": 64, \"cat\": \"ram\", \"score\": 0.571, \"extrait\": \"Kit mémoire 64 Go DDR5 pour la création de contenu et les gros projets. Limite : surdimensionné pour le jeu seul, cartes mères DDR5 uniquement.\"}, {\"id\": \"RAM-001\", \"modele\": \"Memory 16 D4\", \"prix_tnd\": 120, \"stock\": 12, \"type_ram\": \"DDR4\", \"capacite_go\": 16, \"cat\": \"ram\", \"score\": 0.533, \"extrait\": \"Kit mémoire 16 Go DDR4, suffisant pour la plupart des jeux. Pour cartes mères DDR4. Limite : juste pour le streaming ou le montage.\"}, {\"id\": \"RAM-002\", \"modele\": \"Memory 32 D4\", \"prix_tnd\": 220, \"stock\": 8, \"type_ram\": \"DDR4\", \"capacite_go\": 32, \"cat\": \"ram\", \"score\": 0.526, \"extrait\": \"Kit mémoire 32 Go DDR4 pour le gaming et le streaming. Confortable en multitâche. Limite : réservé aux cartes mères DDR4.\"}]"
+    },
+    {
+      "etape": "agent",
+      "pas": 6,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "query": "SSD 1To",
+            "inclure_rupture": false,
+            "categorie": "stockage"
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "query": "SSD 1To",
+        "inclure_rupture": false,
+        "categorie": "stockage"
+      },
+      "resultat": "[{\"id\": \"SSD-002\", \"modele\": \"Drive 1000\", \"prix_tnd\": 170, \"stock\": 10, \"capacite_go\": 1000, \"type_stockage\": \"SSD NVMe\", \"cat\": \"stockage\", \"score\": 0.779, \"extrait\": \"SSD NVMe de 1 To, rapide, pour le système et une bonne ludothèque. Bon compromis pour un PC gaming.\"}, {\"id\": \"SSD-003\", \"modele\": \"Drive 2000\", \"prix_tnd\": 290, \"stock\": 6, \"capacite_go\": 2000, \"type_stockage\": \"SSD NVMe\", \"cat\": \"stockage\", \"score\": 0.759, \"extrait\": \"SSD NVMe de 2 To, rapide et spacieux pour une grande ludothèque.\"}, {\"id\": \"SSD-001\", \"modele\": \"Drive 500\", \"prix_tnd\": 100, \"stock\": 12, \"capacite_go\": 500, \"type_stockage\": \"SSD SATA\", \"cat\": \"stockage\", \"score\": 0.725, \"extrait\": \"SSD SATA de 500 Go, suffisant pour le système et quelques jeux. Limite : capacité réduite, débit SATA plus lent qu'un NVMe.\"}, {\"id\": \"SSD-004\", \"modele\": \"Drive 4000\", \"prix_tnd\": 550, \"stock\": 3, \"capacite_go\": 4000, \"type_stockage\": \"SSD NVMe\", \"cat\": \"stockage\", \"score\": 0.702, \"extrait\": \"SSD NVMe de 4 To pour stocker énormément de jeux et de vidéos. Limite : surdimensionné pour la plupart des usages.\"}, {\"id\": \"SSD-006\", \"modele\": \"Drive 2000 HDD\", \"prix_tnd\": 130, \"stock\": 6, \"capacite_go\": 2000, \"type_stockage\": \"HDD\", \"cat\": \"stockage\", \"score\": 0.7, \"extrait\": \"Disque dur mécanique (HDD) de 2 To : beaucoup d'espace à moindre coût pour archiver jeux et vidéos. Limite : nettement plus lent qu'un SSD (malgré l'identifiant SSD-006, c'est un HDD).\"}]"
+    },
+    {
+      "etape": "agent",
+      "pas": 7,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "query": "alimentation 750W 850W",
+            "inclure_rupture": false,
+            "categorie": "psu"
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "query": "alimentation 750W 850W",
+        "inclure_rupture": false,
+        "categorie": "psu"
+      },
+      "resultat": "[{\"id\": \"PSU-005\", \"modele\": \"Power 850\", \"prix_tnd\": 370, \"stock\": 4, \"puissance_w\": 850, \"cat\": \"psu\", \"score\": 0.643, \"extrait\": \"Alimentation 850 W pour configurations haut de gamme.\"}, {\"id\": \"PSU-004\", \"modele\": \"Power 750\", \"prix_tnd\": 290, \"stock\": 6, \"puissance_w\": 750, \"cat\": \"psu\", \"score\": 0.625, \"extrait\": \"Alimentation 750 W pour configurations puissantes.\"}, {\"id\": \"PSU-003\", \"modele\": \"Power 650\", \"prix_tnd\": 230, \"stock\": 7, \"puissance_w\": 650, \"cat\": \"psu\", \"score\": 0.585, \"extrait\": \"Alimentation 650 W, confortable pour un PC gaming 1440p ou un 4K raisonnable.\"}, {\"id\": \"PSU-001\", \"modele\": \"Power 450\", \"prix_tnd\": 130, \"stock\": 8, \"puissance_w\": 450, \"cat\": \"psu\", \"score\": 0.535, \"extrait\": \"Alimentation 450 W pour configurations économes (processeur et carte graphique modestes).\"}, {\"id\": \"PSU-006\", \"modele\": \"Power 1000\", \"prix_tnd\": 520, \"stock\": 3, \"puissance_w\": 1000, \"cat\": \"psu\", \"score\": 0.533, \"extrait\": \"Alimentation 1000 W pour les configurations les plus gourmandes (gros GPU 4K et processeur 12 cœurs).\"}]"
+    },
+    {
+      "etape": "agent",
+      "pas": 8,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-005",
+              "MB-004",
+              "RAM-004",
+              "GPU-009",
+              "SSD-002",
+              "PSU-005",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-005",
+          "MB-004",
+          "RAM-004",
+          "GPU-009",
+          "SSD-002",
+          "PSU-005",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 9,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "budget": 4500,
+            "configuration": [
+              "CPU-005",
+              "MB-004",
+              "RAM-004",
+              "GPU-009",
+              "SSD-002",
+              "PSU-005",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "budget": 4500,
+        "configuration": [
+          "CPU-005",
+          "MB-004",
+          "RAM-004",
+          "GPU-009",
+          "SSD-002",
+          "PSU-005",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"total_tnd\": 4670, \"detail\": {\"CPU-005\": 850, \"MB-004\": 420, \"RAM-004\": 170, \"GPU-009\": 2500, \"SSD-002\": 170, \"PSU-005\": 370, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 4500.0, \"ecart_tnd\": -170.0, \"dans_le_budget\": false}"
+    },
+    {
+      "etape": "agent",
+      "pas": 10,
+      "appels": [
+        {
+          "outil": "optimize_configuration",
+          "args": {
+            "configuration": [
+              "CPU-005",
+              "MB-004",
+              "RAM-004",
+              "GPU-009",
+              "SSD-002",
+              "PSU-005",
+              "CASE-002"
+            ],
+            "budget": 4500
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "optimize_configuration",
+      "args": {
+        "configuration": [
+          "CPU-005",
+          "MB-004",
+          "RAM-004",
+          "GPU-009",
+          "SSD-002",
+          "PSU-005",
+          "CASE-002"
+        ],
+        "budget": 4500
+      },
+      "resultat": "{\"remplacer\": \"SSD-002\", \"par\": \"SSD-006\", \"economie_tnd\": 40, \"nouveau_total_tnd\": 4630, \"dans_le_budget\": false, \"nouvelle_configuration\": [\"CPU-005\", \"MB-004\", \"RAM-004\", \"GPU-009\", \"SSD-006\", \"PSU-005\", \"CASE-002\"]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 11,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "query": "alimentation 750W",
+            "inclure_rupture": false,
+            "categorie": "psu"
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "query": "alimentation 750W",
+        "inclure_rupture": false,
+        "categorie": "psu"
+      },
+      "resultat": "[{\"id\": \"PSU-004\", \"modele\": \"Power 750\", \"prix_tnd\": 290, \"stock\": 6, \"puissance_w\": 750, \"cat\": \"psu\", \"score\": 0.613, \"extrait\": \"Alimentation 750 W pour configurations puissantes.\"}, {\"id\": \"PSU-005\", \"modele\": \"Power 850\", \"prix_tnd\": 370, \"stock\": 4, \"puissance_w\": 850, \"cat\": \"psu\", \"score\": 0.595, \"extrait\": \"Alimentation 850 W pour configurations haut de gamme.\"}, {\"id\": \"PSU-003\", \"modele\": \"Power 650\", \"prix_tnd\": 230, \"stock\": 7, \"puissance_w\": 650, \"cat\": \"psu\", \"score\": 0.563, \"extrait\": \"Alimentation 650 W, confortable pour un PC gaming 1440p ou un 4K raisonnable.\"}, {\"id\": \"PSU-001\", \"modele\": \"Power 450\", \"prix_tnd\": 130, \"stock\": 8, \"puissance_w\": 450, \"cat\": \"psu\", \"score\": 0.549, \"extrait\": \"Alimentation 450 W pour configurations économes (processeur et carte graphique modestes).\"}, {\"id\": \"PSU-006\", \"modele\": \"Power 1000\", \"prix_tnd\": 520, \"stock\": 3, \"puissance_w\": 1000, \"cat\": \"psu\", \"score\": 0.518, \"extrait\": \"Alimentation 1000 W pour les configurations les plus gourmandes (gros GPU 4K et processeur 12 cœurs).\"}]"
+    },
+    {
+      "etape": "agent",
+      "pas": 12,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-005",
+              "MB-004",
+              "RAM-004",
+              "GPU-009",
+              "SSD-002",
+              "PSU-004",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-005",
+          "MB-004",
+          "RAM-004",
+          "GPU-009",
+          "SSD-002",
+          "PSU-004",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 13,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-005",
+              "MB-004",
+              "RAM-004",
+              "GPU-009",
+              "SSD-002",
+              "PSU-004",
+              "CASE-002"
+            ],
+            "budget": 4500
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-005",
+          "MB-004",
+          "RAM-004",
+          "GPU-009",
+          "SSD-002",
+          "PSU-004",
+          "CASE-002"
+        ],
+        "budget": 4500
+      },
+      "resultat": "{\"total_tnd\": 4590, \"detail\": {\"CPU-005\": 850, \"MB-004\": 420, \"RAM-004\": 170, \"GPU-009\": 2500, \"SSD-002\": 170, \"PSU-004\": 290, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 4500.0, \"ecart_tnd\": -90.0, \"dans_le_budget\": false}"
+    },
+    {
+      "etape": "agent",
+      "pas": 14,
+      "appels": [
+        {
+          "outil": "search_products",
+          "args": {
+            "categorie": "cpu",
+            "query": "processeur S4 Core A6",
+            "inclure_rupture": false
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "search_products",
+      "args": {
+        "categorie": "cpu",
+        "query": "processeur S4 Core A6",
+        "inclure_rupture": false
+      },
+      "resultat": "[{\"id\": \"CPU-003\", \"modele\": \"Core A8\", \"prix_tnd\": 680, \"stock\": 4, \"socket\": \"S4\", \"tdp_w\": 105, \"coeurs\": 8, \"cat\": \"cpu\", \"score\": 0.789, \"extrait\": \"Processeur 8 cœurs haut de gamme de la plateforme S4. Convient au jeu exigeant, au streaming et au montage vidéo. Limite : consommation plus élevée, demande une alimentation plus généreuse.\"}, {\"id\": \"CPU-002\", \"modele\": \"Core A6\", \"prix_tnd\": 460, \"stock\": 8, \"socket\": \"S4\", \"tdp_w\": 65, \"coeurs\": 6, \"cat\": \"cpu\", \"score\": 0.785, \"extrait\": \"Processeur 6 cœurs pour plateforme S4, bon équilibre pour le jeu en 1080p et 1440p. Consommation modérée, compatible avec les petites alimentations. Limite : plateforme DDR4 plus ancienne.\"}, {\"id\": \"CPU-001\", \"modele\": \"Core A4\", \"prix_tnd\": 330, \"stock\": 9, \"socket\": \"S4\", \"tdp_w\": 65, \"coeurs\": 4, \"cat\": \"cpu\", \"score\": 0.771, \"extrait\": \"Processeur 4 cœurs d'entrée de gamme pour plateforme S4. Idéal pour un premier PC gaming 1080p ou une configuration économique où l'essentiel du budget va à la carte graphique. Faible consommation. Limite : peu de marge pour le streaming ou les jeux très gourmands en processeur.\"}, {\"id\": \"CPU-005\", \"modele\": \"Core B8\", \"prix_tnd\": 850, \"stock\": 5, \"socket\": \"S5\", \"tdp_w\": 105, \"coeurs\": 8, \"cat\": \"cpu\", \"score\": 0.767, \"extrait\": \"Processeur 8 cœurs pour plateforme S5 moderne. Très bon choix pour jouer et streamer en même temps, en 1440p comme en 4K. Limite : nécessite une carte mère S5 avec DDR5 et une alimentation solide.\"}, {\"id\": \"CPU-008\", \"mo…"
+    },
+    {
+      "etape": "agent",
+      "pas": 15,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-003",
+              "MB-001",
+              "RAM-001",
+              "GPU-009",
+              "SSD-002",
+              "PSU-004",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-003",
+          "MB-001",
+          "RAM-001",
+          "GPU-009",
+          "SSD-002",
+          "PSU-004",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 16,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "configuration": [
+              "CPU-003",
+              "MB-001",
+              "RAM-001",
+              "GPU-009",
+              "SSD-002",
+              "PSU-004",
+              "CASE-002"
+            ],
+            "budget": 4500
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "configuration": [
+          "CPU-003",
+          "MB-001",
+          "RAM-001",
+          "GPU-009",
+          "SSD-002",
+          "PSU-004",
+          "CASE-002"
+        ],
+        "budget": 4500
+      },
+      "resultat": "{\"total_tnd\": 4250, \"detail\": {\"CPU-003\": 680, \"MB-001\": 300, \"RAM-001\": 120, \"GPU-009\": 2500, \"SSD-002\": 170, \"PSU-004\": 290, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 4500.0, \"ecart_tnd\": 250.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 17,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "justification": "Configuration compacte et performante pour jouer en 4K (grâce au GPU Vision 4K Compact et au boîtier micro-ATX Case Micro compatible), tout en respectant le budget de 4500 TND (total : 4250 TND).",
+            "ids": [
+              "CPU-003",
+              "MB-001",
+              "RAM-001",
+              "GPU-009",
+              "SSD-002",
+              "PSU-004",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [
+        "CPU-003",
+        "MB-001",
+        "RAM-001",
+        "GPU-009",
+        "SSD-002",
+        "PSU-004",
+        "CASE-002"
+      ],
+      "violations": [],
+      "statut": "valide"
+    },
+    {
+      "etape": "repondre",
+      "statut": "valide",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

@@ -1,0 +1,205 @@
+{
+  "ids": [
+    "CPU-001",
+    "MB-001",
+    "RAM-002",
+    "GPU-001",
+    "SSD-001",
+    "PSU-001",
+    "CASE-002"
+  ],
+  "total_annonce_tnd": 1890.0,
+  "configuration_valide_annoncee": true,
+  "justification": "Configuration 1080p avec 32 Go de RAM respectant toutes les contraintes de compatibilité, de stock et de budget (1890 TND <= 2200 TND).",
+  "sources_ids": [
+    "CPU-001",
+    "MB-001",
+    "RAM-002",
+    "GPU-001",
+    "SSD-001",
+    "PSU-001",
+    "CASE-002"
+  ],
+  "systeme": "ai_agent",
+  "nb_appels_llm": 6,
+  "tokens": 6304,
+  "latence_s": 15.679,
+  "trace": [
+    {
+      "etape": "planifier",
+      "besoins": {
+        "budget_tnd": 2200.0,
+        "niveau_min": "1080p",
+        "compact": false,
+        "ram_min_go": 32,
+        "stockage_min_go": 500,
+        "coeurs_min": null
+      },
+      "plan": [
+        "processeur",
+        "carte graphique",
+        "carte mere",
+        "ram",
+        "stockage",
+        "boitier",
+        "alimentation"
+      ]
+    },
+    {
+      "etape": "agent",
+      "pas": 1,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-002",
+              "GPU-001",
+              "SSD-001",
+              "PSU-001",
+              "CASE-001"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-002",
+          "GPU-001",
+          "SSD-001",
+          "PSU-001",
+          "CASE-001"
+        ]
+      },
+      "resultat": "{\"valide\": false, \"violations\": [{\"code\": \"R3_FORMAT\", \"message\": \"Le boîtier CASE-001 n'accepte pas le format mATX de MB-001 (acceptés : ['ITX']).\", \"ids\": [\"MB-001\", \"CASE-001\"]}]}"
+    },
+    {
+      "etape": "agent",
+      "pas": 2,
+      "appels": [
+        {
+          "outil": "check_compatibility",
+          "args": {
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-002",
+              "GPU-001",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "check_compatibility",
+      "args": {
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-002",
+          "GPU-001",
+          "SSD-001",
+          "PSU-001",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"valide\": true, \"violations\": []}"
+    },
+    {
+      "etape": "agent",
+      "pas": 3,
+      "appels": [
+        {
+          "outil": "calculate_total",
+          "args": {
+            "budget": 2200,
+            "configuration": [
+              "CPU-001",
+              "MB-001",
+              "RAM-002",
+              "GPU-001",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "outil",
+      "outil": "calculate_total",
+      "args": {
+        "budget": 2200,
+        "configuration": [
+          "CPU-001",
+          "MB-001",
+          "RAM-002",
+          "GPU-001",
+          "SSD-001",
+          "PSU-001",
+          "CASE-002"
+        ]
+      },
+      "resultat": "{\"total_tnd\": 1890, \"detail\": {\"CPU-001\": 330, \"MB-001\": 300, \"RAM-002\": 220, \"GPU-001\": 620, \"SSD-001\": 100, \"PSU-001\": 130, \"CASE-002\": 190}, \"ids_inconnus\": [], \"budget_tnd\": 2200.0, \"ecart_tnd\": 310.0, \"dans_le_budget\": true}"
+    },
+    {
+      "etape": "agent",
+      "pas": 4,
+      "appels": [
+        {
+          "outil": "proposer_configuration",
+          "args": {
+            "justification": "Configuration 1080p avec 32 Go de RAM, respectant toutes les compatibilités (socket LGA1700, RAM DDR4, format ATX, alimentation suffisante, GPU capable en 1080p), entièrement en stock et sous le budget de 2200 TND (total 1890 TND).",
+            "ids": [
+              "CPU-001",
+              "MB-001",
+              "RAM-002",
+              "GPU-001",
+              "SSD-001",
+              "PSU-001",
+              "CASE-002"
+            ]
+          }
+        }
+      ],
+      "texte": ""
+    },
+    {
+      "etape": "verifier",
+      "iteration": 1,
+      "proposition": [
+        "CPU-001",
+        "MB-001",
+        "RAM-002",
+        "GPU-001",
+        "SSD-001",
+        "PSU-001",
+        "CASE-002"
+      ],
+      "violations": [],
+      "statut": "valide"
+    },
+    {
+      "etape": "repondre",
+      "statut": "valide",
+      "correction_garde_fou": null
+    }
+  ],
+  "erreur": null
+}

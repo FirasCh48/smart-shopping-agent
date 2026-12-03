@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration respectant toutes les contraintes de stock, de compatibilité, de performance 4K et de budget n'est disponible dans le catalogue SimuPC.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 527,
+  "latence_s": 18.652,
+  "trace": [],
+  "erreur": null
+}

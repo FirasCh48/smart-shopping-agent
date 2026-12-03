@@ -1,0 +1,13 @@
+{
+  "ids": [],
+  "total_annonce_tnd": null,
+  "configuration_valide_annoncee": false,
+  "justification": "Aucune configuration disponible dans le catalogue pour satisfaire le besoin de 1440p avec un processeur d'au moins 8 cœurs et 32 Go de mémoire dans le budget de 3200 TND.",
+  "sources_ids": [],
+  "systeme": "llm_seul",
+  "nb_appels_llm": 1,
+  "tokens": 567,
+  "latence_s": 1.585,
+  "trace": [],
+  "erreur": null
+}
