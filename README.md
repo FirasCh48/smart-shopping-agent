@@ -121,7 +121,7 @@ Critères calculés par le code : exactitude des ids et des prix annoncés, resp
 
 ## Résultats
 
-> **152 exécutions abouties sur 156 prévues** (13 requêtes × 4 systèmes × 3 répétitions). Les 4 manquantes (répétition 3 de S11 et S12 pour l'AI Agent et l'Agentic RAG) ont échoué sur le quota gratuit de Gemini (500 requêtes/jour) ou sur des coupures réseau ; leurs répétitions 1 et 2 sont prises en compte. Pour les compléter : `python -m scripts.eval` (seules les exécutions absentes du cache sont faites). Tableau complet : [results/results_summary.md](results/results_summary.md).
+> **156 exécutions abouties sur 156 prévues** (13 requêtes × 4 systèmes × 3 répétitions), après relance des exécutions interrompues par le quota gratuit de Gemini (500 requêtes/jour) ou par des coupures réseau. Tableau complet : [results/results_summary.md](results/results_summary.md).
 
 Modèle : `google_genai / gemini-3.5-flash-lite`, température 0 ; 13 requêtes (10 faisables, 3 infaisables : S05, S06, S10).
 
@@ -129,8 +129,8 @@ Modèle : `google_genai / gemini-3.5-flash-lite`, température 0 ; 13 requêtes 
 |---|---|---|---|---|---|---|---|---|---|---|
 | LLM seul | 0 / 39 | 0 % | 100 % | — | — | 93 % | — | 2,3 s | 1 | ≈ 520 |
 | Naive RAG | 18 / 39 | 17 % | 100 % | 100 % / 7 % | 0,2 | 20 % | +417 TND | 3,3 s | 1 | ≈ 2 700 |
-| AI Agent | 23 / 37 | 82 % | 100 % | 100 % / 100 % | 0 | 18 % | +339 TND | 30 s | ≈ 11 | ≈ 20 300 |
-| **Agentic RAG** | 27 / 37 | **97 %** | **100 %** | **100 % / 100 %** | **0** | **3 %** | +322 TND | 21 s | ≈ 10 | ≈ 41 200 |
+| AI Agent | 24 / 39 | 80 % | 100 % | 100 % / 100 % | 0 | 20 % | +327 TND | 30 s | ≈ 11 | ≈ 21 300 |
+| **Agentic RAG** | 29 / 39 | **97 %** | **100 %** | **100 % / 100 %** | **0** | **3 %** | +306 TND | 21 s | ≈ 10 | ≈ 40 100 |
 
 Respect des contraintes (budget et besoins) parmi les configurations proposées : Naive RAG 51 %, AI Agent et Agentic RAG 100 %. Fidélité aux sources : 100 % pour les trois systèmes qui proposent.
 
@@ -145,7 +145,7 @@ Le succès est mesuré **séparément** sur les deux populations. Un système qu
 - **LLM seul** : sans catalogue, `gemini-3.5-flash-lite` refuse presque toujours. Il réussit donc les requêtes infaisables « par défaut » et échoue sur toutes les faisables. Avec `gemini-3.5-flash`, il inventait au contraire une configuration incompatible (3 violations sur S04).
 - **Naive RAG** : la recherche par catégorie (7 × k = 3, soit 21 fiches) corrige le défaut de la v1 (top-12 global, qui ne couvrait pas les 7 catégories et menait à 0 % de succès). Le modèle propose désormais une configuration dans 18 exécutions sur 39, mais **sans vérification** : il annonce un total faux dans 17 cas sur 18 (presque toujours sous-estimé, jusqu’à −870 TND), ce qui masque des **dépassements de budget** (S07, S11, S12, S13), et commet des violations de compatibilité (R4 longueur GPU sur S03, R2 type de RAM sur S02). Il ne réussit que S01 et S02, avec +260 et +730 TND par rapport à l'optimum.
 - **AI Agent** : contrairement à l'hypothèse de départ, il ne s'arrête pas aux « id inconnu ». Il **sonde le catalogue via les identifiants prévisibles** (`CPU-001`…) : `check_compatibility` et `calculate_total` lui renvoient attributs et prix. Les outils de vérification deviennent un canal de recherche détourné. Le procédé est efficace sur 50 produits aux ids séquentiels (0 violation, prix exacts), mais ne serait pas transposable à un vrai catalogue. Il refuse à tort S07 dans les 3 répétitions, et sa latence est la plus instable (max 119 s).
-- **Agentic RAG** : seul système à cumuler 0 violation, prix exacts, refus correct des 3 requêtes infaisables (S06 compris, piège de rupture `GPU-008`) et presque aucun faux refus. Il reste des **échecs visibles** : un faux refus sur S07 (1 répétition sur 3, raisonnement erroné sur les sockets) et un surcoût moyen de +322 TND par rapport à l'optimum (il respecte les contraintes sans minimiser le coût). Ses refus nomment la contrainte bloquante sans chiffrer le minimum atteignable.
+- **Agentic RAG** : seul système à cumuler 0 violation, prix exacts, refus correct des 3 requêtes infaisables (S06 compris, piège de rupture `GPU-008`) et presque aucun faux refus. Il reste des **échecs visibles** : un faux refus sur S07 (1 répétition sur 3, raisonnement erroné sur les sockets) et un surcoût moyen de +306 TND par rapport à l'optimum (il respecte les contraintes sans minimiser le coût). Ses refus nomment la contrainte bloquante sans chiffrer le minimum atteignable.
 - **Coût** : l'Agentic RAG fait environ 10 fois plus d'appels LLM que les systèmes à un appel, consomme 15 fois plus de tokens que le Naive RAG (80 fois plus que le LLM seul) et met environ 6 fois plus de temps.
 
 ## Limites et hypothèses

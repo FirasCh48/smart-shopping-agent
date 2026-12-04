@@ -1,6 +1,6 @@
 # État du projet — Smart Shopping Agent
 
-> Point au 2026-12-03. Avancement estimé : **≈ 98 %**. Code écrit, testé et commité en local ; évaluation faite à 152 exécutions sur 156. Il reste 4 exécutions (quota gratuit de Gemini épuisé pour la journée) et le test du mode Direct dans le navigateur.
+> Point au 2026-12-04. Avancement : **≈ 99 %**. Code écrit, testé et commité en local ; évaluation complète (156 exécutions sur 156). Il ne reste que le test du mode Direct dans le navigateur.
 
 ---
 
@@ -52,32 +52,31 @@
 - `gemini-2.5-flash` n'est plus ouvert aux nouveaux comptes, et `gemini-3.5-flash` était saturé (erreurs 503).
 - La clé est dans `.env`, exclu de Git. Il a été vérifié qu'aucune clé n'apparaît dans l'historique.
 
-### Résultats de l'évaluation (152 exécutions sur 156)
+### Résultats de l'évaluation (156 exécutions sur 156)
 
 | Système | Configurations proposées | Succès, faisables | Refus correct, infaisables | Prix exacts | Violations / config | Faux refus | Écart optimum | Latence médiane | Appels LLM | Tokens |
 |---|---|---|---|---|---|---|---|---|---|---|
 | LLM seul | 0 / 39 | 0 % | 100 % | — | — | 93 % | — | 2,3 s | 1 | ≈ 520 |
 | Naive RAG | 18 / 39 | 17 % | 100 % | 7 % | 0,2 | 20 % | +417 TND | 3,3 s | 1 | ≈ 2 700 |
-| AI Agent | 23 / 37 | 82 % | 100 % | 100 % | 0 | 18 % | +339 TND | 30 s | ≈ 11 | ≈ 20 300 |
-| **Agentic RAG** | 27 / 37 | **97 %** | **100 %** | **100 %** | **0** | **3 %** | +322 TND | 21 s | ≈ 10 | ≈ 41 200 |
+| AI Agent | 24 / 39 | 80 % | 100 % | 100 % | 0 | 20 % | +327 TND | 30 s | ≈ 11 | ≈ 21 300 |
+| **Agentic RAG** | 29 / 39 | **97 %** | **100 %** | **100 %** | **0** | **3 %** | +306 TND | 21 s | ≈ 10 | ≈ 40 100 |
 
 **Constats pour la discussion**
 - **LLM seul** : il refuse presque toujours, faute de catalogue.
 - **Naive RAG** (par catégorie, 21 fiches) : il propose enfin des configurations, mais sans vérification ; ses totaux annoncés sont faux dans 17 cas sur 18, ce qui cache des dépassements de budget (S07, S11, S12, S13) et des violations R4 et R2.
 - **AI Agent** : il sonde le catalogue via les outils de vérification (ids prévisibles), ce qui contredit l'hypothèse de `context.md` ; faux refus systématique sur S07.
-- **Agentic RAG** : 0 violation, refus corrects, un seul faux refus (S07, 1 répétition sur 3) ; surcoût moyen de 322 TND par rapport à l'optimum ; environ 10 appels et 41 000 tokens par requête.
+- **Agentic RAG** : 0 violation, refus corrects, un seul faux refus (S07, 1 répétition sur 3) ; surcoût moyen de 306 TND par rapport à l'optimum ; environ 10 appels et 40 000 tokens par requête.
 
 ---
 
 ## 2. Ce qu'il reste exactement à faire
 
-Déjà fait : toutes les corrections demandées, l'évaluation (152 exécutions sur 156), la mise à jour du README et le commit local.
+Déjà fait : toutes les corrections demandées, l'évaluation complète (156 exécutions sur 156), la mise à jour du README et le commit local.
 
 | # | Tâche | Qui | Durée |
 |---|---|---|---|
-| 1 | Après la remise à zéro du quota Gemini (vers 9 h, heure locale), lancer `.venv\Scripts\python -m scripts.eval` : il ne refait que les **4 exécutions manquantes** (répétition 3 de S11 et S12, AI Agent et Agentic RAG), environ 40 appels | Claude ou binôme | ≈ 5 min |
-| 2 | Si les chiffres bougent, reporter `results/results_summary.md` dans le README et ce fichier, puis commit local | Claude | 5 min |
-| 3 | Tester une requête en mode **Direct** dans l'interface Streamlit | Binôme (navigateur) | 2 min |
+| 1 | Tester une requête en mode **Direct** dans l'interface Streamlit | Binôme (navigateur) | 2 min |
+| 2 | Pousser vers le dépôt distant | Binôme | — |
 
 **Optionnel** : faire chiffrer le minimum atteignable dans les refus de l'agent. Si vous l'adoptez, relancer l'évaluation complète avec `--forcer`, ce qui demande un quota payant.
 
