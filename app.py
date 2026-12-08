@@ -74,8 +74,9 @@ if mode == "Rejeu hors ligne":
                        format_func=lambda i: f"{i} — {rq[i]['query']}" if i in rq else i)
     if qid in rq:
         besoins = Besoins.depuis_requete(rq[qid])
+        cout = rq[qid]["cout_min_tnd"]
         st.caption(f"Piège visé : {rq[qid]['piege']} · Attendu : {rq[qid]['comportement_attendu']} "
-                   f"· Coût minimal (oracle) : {rq[qid]['cout_min_tnd']} TND")
+                   f"· Coût minimal (oracle) : {f'{cout} TND' if cout is not None else 'aucun (requête infaisable)'}")
     for s in systemes:
         f = DEMO_CACHE_DIR / f"{qid}_{s}.json"
         if f.exists():
@@ -115,13 +116,14 @@ def besoins_effectifs(sortie: SortieSysteme, defaut: Besoins) -> Besoins:
     return defaut
 
 
-def afficher(sortie: SortieSysteme, b: Besoins):
+def afficher(sortie: SortieSysteme, b: Besoins, compact: bool = False):
     if sortie.erreur:
         st.error(f"Erreur technique : {sortie.erreur}")
     m1, m2, m3 = st.columns(3)
-    m1.metric("Latence", f"{sortie.latence_s:.1f} s")
+    # En comparaison (4 colonnes étroites), valeurs arrondies pour qu'elles ne soient pas tronquées.
+    m1.metric("Latence", f"{sortie.latence_s:.0f} s" if compact else f"{sortie.latence_s:.1f} s")
     m2.metric("Appels LLM", sortie.nb_appels_llm)
-    m3.metric("Tokens", sortie.tokens)
+    m3.metric("Tokens", f"{sortie.tokens / 1000:.0f} k" if compact and sortie.tokens >= 10000 else sortie.tokens)
     onglets = st.tabs(["Configuration", "Règles vérifiées", "Trace de l'agent"])
     with onglets[0]:
         if not sortie.ids:
@@ -174,4 +176,4 @@ if sorties:
         for col, (s, sortie) in zip(cols, sorties.items()):
             with col:
                 st.subheader(LIBELLES[s])
-                afficher(sortie, besoins_effectifs(sortie, besoins))
+                afficher(sortie, besoins_effectifs(sortie, besoins), compact=True)

@@ -126,6 +126,7 @@ Ouvrir ensuite http://localhost:8501.
 - Pour arrêter le serveur : `Ctrl+C`.
 
 ### Où trouver les résultats
+- `DEMARCHE_REALISATION.md` : démarche complète et vérification du 2026-12-08, avec captures (`docs/captures/`).
 - `results/results_summary.md` : tableau 4 systèmes × critères, prêt pour les slides.
 - `results/comparaison.png`, `results/succes_par_requete.png` : graphiques.
 - `results/results.csv` : détail de chaque exécution.
